@@ -1,0 +1,5 @@
+Binary depth-two pattern subgroups: 10
+Finite abelianizations computed directly: 80
+Character-layer recurrence comparisons: 78
+Cyclic depth-two pattern, G and K through depth four: passed
+All finite checks passed.

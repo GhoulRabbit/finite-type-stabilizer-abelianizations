@@ -1,0 +1,306 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\QZ}{\mathbb Q/\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\C}{\mathcal C}
+\hypersetup{pdftitle={Stabilizer characters of groups of finite type},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Stabilizer characters of groups of finite type\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We prove Radi's torsion conjecture for the topological abelianization of the depth-$D-1$ stabilizer of a group of finite type of depth $D$. Its exponent is finite and computable from the defining pattern group. No transitivity or finite generation is required. A character on a finite truncation restricts to one invariant character per orbit of children. The obstructions to extending these characters lie in fixed finite groups. Once the obstruction images stabilize, every new character is a sum of transfers of characters from the preceding depth, modulo older characters. This yields a stationary recursion for the character layers and rational generating functions for all elementary divisor multiplicities of the finite abelianizations.
+
+\section{The torsion question}
+
+A finite group of allowed local patterns describes automorphisms of a tree at every depth. The action in a larger truncation can have elements of much larger order than the local patterns. Even a two-state constraint on a binary tree can force an element to act transitively on every level. We ask what remains of this growth in abelian quotients.
+
+Let $X$ be a finite alphabet with $d=|X|\ge2$. The vertices of the regular rooted tree are the words in $X^*$ and $T_n$ is the truncation through depth $n$. Use left actions and write $g(vw)=g(v)g|_v(w)$. For $D\ge1$ and $P\le\Aut(T_D)$ the group of finite type with pattern group $P$ is
+\[
+ G=G_P=\{g\in\Aut(X^*):(g|_v)|_{T_D}\in P\ \text{for every }v\in X^*\}.
+\]
+It is closed and self-similar, so all sections lie in $G$. Write $\St(n)$ for the kernel of its action on $T_n$. Throughout, $B^\ab=B/\overline{[B,B]}$ denotes the topological abelianization. Radi \cite[Conjecture 2 and Proposition 5.17]{radi} asks whether $\St(D-1)^\ab$ is torsion and proves that this is equivalent to finite exponent.
+
+\begin{theorem}\label{th:main}
+For every pattern group $P$, the group $\St(D-1)^\ab$ has finite exponent. More generally, the topological abelianization of every open subgroup of $G_P$ has finite exponent. Its exact exponent can be computed given $P$ and the subgroup specified on a finite level.
+\end{theorem}
+
+\begin{corollary}\label{cor:radi}
+For a level-transitive group of finite type just-infiniteness, topological finite generation and strong completeness are equivalent.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:main} supplies the torsion hypothesis in \cite[Theorem 1]{radi}. Here strong completeness means that every subgroup of finite index is open, and just-infiniteness means that every nontrivial closed normal subgroup is open in the infinite group.
+\end{proof}
+
+For $B$ open choose $m\ge D-1$ with $\St(m)\le B$ and put $B_n=B/\St(n)$ for $n\ge m$. For a prime $p$ and $i\ge1$ let $a_{p,i}(B,n)$ be the number of cyclic summands of order $p^i$ in the elementary divisor decomposition of $B_n^\ab$.
+
+\begin{theorem}\label{th:rational}
+For every such $B$ the nonzero series
+\[
+ \sum_{n\ge m}a_{p,i}(B,n)z^n
+\]
+are finite in number, rational and effectively computable. The algorithm also decides whether $B^\ab$ is finite, and computes it when finite.
+\end{theorem}
+
+Bondarenko and Samoilovych \cite[Theorem 3]{bs} gave a criterion for finite generation in the level-transitive case by asking when a new stabilizer layer lies in the derived group of a finite truncation of $\St(D-1)$. Our question concerns the abelian layers that can persist indefinitely, even if that criterion never holds. The recursion describes their elementary divisors, including for intransitive actions.
+
+We first give a finite generation argument for the character groups under transfer. It proves the exponent assertion without having to know when any finite sequence of obstruction groups stabilizes. We then compute exactly these groups by a recursion on the pattern, giving both the stopping test and the rational series. We include the elementary character calculation for the low-degree transgression of Hochschild and Serre \cite[Section III.4]{hs} in Section~\ref{sec:ob}.
+
+\section{Local copies and the finite family of section groups}
+
+Fix $m\ge D-1$, set $K=\St(m)$, and use the finite family
+\[
+ \B=\{B:K\le B\le G\}.
+\]
+For $x\in X$ write $\iota_x(k)$ for the automorphism acting by $k$ inside the subtree at $x$ and trivially elsewhere. One has
+\begin{equation}\label{eq:copies}
+ \U=\prod_{x\in X}\iota_x(K)=\St(m+1),\qquad
+ \St(n+1)=\prod_{x\in X}\iota_x(\St(n))\quad(n\ge m).
+\end{equation}
+Indeed the depth-$D$ pattern at the root of $\iota_x(k)$ is trivial since $k$ fixes the first $D-1$ levels. Patterns at and below $x$ are allowed by definition, and the other ones are trivial. The converse follows by taking sections of an element fixing a level pointwise. In particular $m=0$ is allowed when $D=1$.
+
+For $B\in\B$ fix a set $Y_B$ of representatives of the $B$-orbits on $X$. At $x\in Y_B$ put
+\[
+ J(B,x)=\{g|_x:g\in B,\ gx=x\}.
+\]
+This subgroup belongs to $\B$, since the copies in \eqref{eq:copies} supply every element of $K$. The use of the whole finite family is important. A section at a fixed child can belong to a larger group than the one we started with.
+
+The two finite quotients attached to $B$ are
+\[
+ F_B=B/K,\qquad T_B=B/\U .
+\]
+ For each $y$ in the orbit of $x\in Y_B$ choose $u_y\in B$ carrying $x$ to $y$, with $u_x=1$. Define
+\[
+ s(g,y)=(u_{gy}^{-1}g u_y)|_x\in J(B,x).
+\]
+The section rule gives
+\begin{equation}\label{eq:arrows}
+ s(gh,y)=s(g,hy)s(h,y).
+\end{equation}
+The residue of $s(g,y)$ modulo $K$ depends only on $g\U$ and $y$. More generally its residue modulo $\St(n)$ depends only on $g\St(n+1)$ and $y$. These assertions follow by conjugating the pointwise stabilizer by $u_y$ and using \eqref{eq:copies}.
+
+Let the coefficient group $A$ be $\QZ$ with the discrete topology, or a finite cyclic group, with trivial action. Write
+\[
+ C_n(B;A)=\Hom(B_n,A),\qquad n\ge m,
+\]
+using inflation to regard these as increasing groups of continuous characters of $B$. All continuous characters with this target occur at finite depth. For $\xi\in C_n(J(B,x);A)$ define
+\begin{equation}\label{eq:transfer}
+ (\tr_x\xi)(g)=\sum_{y\in Bx}\xi(s(g,y)).
+\end{equation}
+This is a character in $C_{n+1}(B;A)$ by \eqref{eq:arrows}. Its restriction to $\iota_x(K)$ is $\xi|_K$, and on the copies at representatives of the other orbits it vanishes. Crucially, this operation does not increase the order of a character.
+
+\section{A finite obstruction to extending a character}\label{sec:ob}
+
+For a finite group $F$ write $H^2(F,A)$ for normalized functions $c:F^2\to A$ satisfying
+\[
+ c(a,b)+c(ab,e)=c(b,e)+c(a,be)
+\]
+modulo functions of the form $\partial f(a,b)=f(a)+f(b)-f(ab)$. Normalized means zero if one argument is the identity, and $f(1)=0$. Inflation along a quotient map means composition in both arguments. The group $H^2(F,A)$ is finite and computable. For finite $A$ one can just enumerate tables. For $A=\QZ$, sum the cocycle identity over $e$ to get
+\[
+ |F|c=\partial b,\qquad b(a)=\sum_{e\in F}c(a,e).
+\]
+Choose $u$ with $|F|u=b$ and $u(1)=0$. Then $c-\partial u$ takes values in the subgroup killed by $|F|$. Two such tables differing by $\partial f$ can be compared in a finite group too. The map $|F|f$ is a character, so $|F|^2 f=0$. The same test works for any common denominator $q$ of two tables, with $q|F|$ in place of $|F|^2$.
+
+Consider a group $B$ with normal subgroup $V$ of finite index and a character $\theta:V\to A$ invariant under conjugation by $B$. Choose representatives $t(a)$ for $a\in F=B/V$, with $t(1)=1$, and define
+\[
+ f(vt(a))=\theta(v).
+\]
+By invariance the value of $\partial f$ depends only on the cosets. The resulting cocycle is
+\[
+ c(a,b)=-\theta\big(t(a)t(b)t(ab)^{-1}\big).
+\]
+Changing the representatives adds a function of the coset to $f$ and leaves the cohomology class unchanged. Denote this class by $o_{B,V}(\theta)$. This is a homomorphism on invariant characters.
+
+\begin{lemma}\label{lem:exact}
+The obstruction $o_{B,V}(\theta)$ vanishes exactly when $\theta$ extends to a character of $B$. Its image on all invariant characters is the kernel of inflation from $H^2(F,A)$ to $H^2(B,A)$ for finite $B$. Both assertions hold with $B,V$ replaced by $B/W,V/W$ for $W\triangleleft B$ contained in $V$.
+\end{lemma}
+\begin{proof}
+If the cocycle is a coboundary, subtract the corresponding function of the coset from $f$ to obtain an additive extension. An extension gives the reverse implication by the same subtraction. For exactness, if a cocycle from $F$ becomes $\partial f$ on $B$, normalization gives $f(vg)=f(v)+f(g)$ and $f(gv)=f(g)+f(v)$ for $v\in V$. Thus $f|_V$ is an invariant character and gives the original class by the preceding construction. The reverse inclusion follows directly from the definition.
+\end{proof}
+
+For $B\in\B$ let $I_n(B;A)$ be the image of $o_{B,K}$ on $B$-invariant characters of $K$ trivial on $\St(n)$. Equivalently by Lemma~\ref{lem:exact},
+\begin{equation}\label{eq:In}
+ I_n(B;A)=\ker\big(H^2(F_B,A)\longrightarrow H^2(B_n,A)\big).
+\end{equation}
+As $n$ increases these groups increase inside a fixed finite group.
+
+\section{Why a uniform exponent exists}\label{sec:elementary}
+
+For each $\chi\in C_{n+1}(B;A)$ its restriction $\theta_x=\chi\circ\iota_x$ to $K$ is invariant under $J(B,x)$. Indeed conjugation by an element fixing $x$ acts there by its section. Record the finite tuple
+\begin{equation}\label{eq:tuple}
+ \left(o_{J(B,x),K}(\theta_x)\right)_{x\in Y_B}.
+\end{equation}
+Among the tuples realized over all depths, pick a character of finite depth realizing each one. This is a finite choice for every $B\in\B$, so all the selected characters occur at some common depth $N\ge m+1$.
+
+\begin{proposition}\label{prop:generate}
+For all $n\ge N$ and $B\in\B$,
+\begin{equation}\label{eq:gen}
+ C_{n+1}(B;A)= C_n(B;A)+
+ \sum_{x\in Y_B}\tr_x C_n(J(B,x);A).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Given $\chi$ at depth $n+1$, subtract the selected character with the same tuple. At $x$ the resulting restriction to $K$ has zero obstruction, so extends to a character $\xi_x$ of $J(B,x)$. Every such extension kills $\St(n)$ since that subgroup is in $K$ and was already killed by the restriction. Subtract $\sum_x\tr_x\xi_x$. The resulting character vanishes at the representative copy of $K$ for each orbit. Since a character is invariant under conjugation and sections normalize $K$, it vanishes on all copies of $K$. It therefore factors through $T_B$, at depth $m+1\le n$. This gives the inclusion from left to right. The other inclusion follows from \eqref{eq:transfer}.
+\end{proof}
+
+Take $A=\QZ$ and let $E$ be the least common multiple of the exponents of $C_N(B;A)$ for $B\in\B$. Formula~\eqref{eq:gen} shows by simultaneous induction that $E$ kills every character at every depth. Finite abelian groups are separated by their characters into $\QZ$, so $E$ kills the abelianization of every $B_n$. The preimage of $B_n'$ in $B$ is $[B,B]\St(n)$, whose intersection over $n$ is $\overline{[B,B]}$. Hence $B^\ab$ has exponent dividing $E$. Every open subgroup is covered by choosing $m$ large enough. This proves the structural assertion of Theorem~\ref{th:main} and already proves Corollary~\ref{cor:radi}.
+
+\begin{theorem}\label{th:layers}
+For fixed $A$ and all sufficiently large $n$, simultaneously for all $B\in\B$, orbit transfer induces an isomorphism
+\begin{equation}\label{eq:layer}
+ \bigoplus_{x\in Y_B}
+ \frac{C_n(J(B,x);A)}{C_{n-1}(J(B,x);A)}
+ \ \xrightarrow{\ \sim\ }\ 
+ \frac{C_{n+1}(B;A)}{C_n(B;A)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lower-depth transfers land in $C_n(B;A)$. Surjectivity follows from Proposition~\ref{prop:generate}. If a sum of transfers lies in $C_n(B;A)$, restrict to $\iota_x(\St(n-1))$ for each representative $x$. The transfers from other orbits vanish and the remaining one restricts to its input there. The sum kills this copy since it lies in $\St(n)$. Each input therefore has level at most $n-1$.
+\end{proof}
+
+The finite choice preceding Proposition~\ref{prop:generate} does not by itself give a stopping test. A tuple absent through a large depth could in principle appear later. We next compute the attainable tuples and prove a finite stopping rule.
+
+\section{Computing the first stable depth}\label{sec:effective}
+
+The finite input needed for a step consists of $F_B,T_B$, the action of $T_B$ on $X$ and the maps
+\[
+ \bar s(a,y)=s(g,y)K\in F_{J(B,x)}\qquad (a=g\U,\ y\in Bx).
+\]
+The orbit sum for a two-cocycle $c$ on $F_{J(B,x)}$ is
+\begin{equation}\label{eq:sum}
+ (\mathcal T_x c)(a,b)=\sum_{y\in Bx}
+ c\big(\bar s(a,by),\bar s(b,y)\big),\qquad a,b\in T_B .
+\end{equation}
+This sends normalized cocycles to normalized cocycles and coboundaries to coboundaries. For the first assertion apply the cocycle identity to $\bar s(a,bey),\bar s(b,ey),\bar s(e,y)$ and sum over $y$, using \eqref{eq:arrows} and reindexing the term with $ey$. For the second, if $c=\partial f$ then \eqref{eq:sum} is the coboundary of $a\mapsto\sum_y f(\bar s(a,y))$. Write $\mathcal T_x$ also for the induced homomorphism on classes.
+
+\begin{lemma}\label{lem:orbit}
+On $B$-invariant characters of $\U$ trivial on $\St(n+1)$ the image of $o_{B,\U}$ in $H^2(T_B,A)$ is precisely
+\begin{equation}\label{eq:image}
+ \sum_{x\in Y_B}\mathcal T_x I_n(J(B,x);A).
+\end{equation}
+More precisely the class of an invariant character of $\U$ is the sum in \eqref{eq:image} applied to the obstruction tuple of its restrictions at the representatives.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:copies}, restriction at representatives identifies such characters with independent choices of $J(B,x)$-invariant characters $\theta_x$ of $K$ trivial on $\St(n)$. To transport a choice to $y$ conjugate the copy by $u_y$. Invariance under the stabilizer of $x$ makes this well defined, and the factors commute.
+
+Fix one choice at $x$ and set $J=J(B,x)$. On $J/\St(n)$ choose a function $f$ extending $\theta_x$ whose coboundary is the pullback of a cocycle $c$ on $J/K$, as in Section~\ref{sec:ob}. Apply the formula for $\tr_x$ to this function, without assuming it is a homomorphism. The restriction of the resulting function to $\U$ is the prescribed invariant character on the orbit and zero elsewhere. Its coboundary at $g,h$ is
+\[
+ \sum_{y\in Bx}(\partial f)(s(g,hy),s(h,y)).
+\]
+This is the pullback of \eqref{eq:sum}. Adding over the orbits proves the formula and every choice is available.
+\end{proof}
+
+\begin{proposition}\label{prop:step}
+Let $\pi_B:T_B\to F_B$ be the natural quotient map. Starting with $I_m(B;A)=0$, iterate
+\begin{equation}\label{eq:rec}
+ I_{n+1}(B;A)=(\pi_B^*)^{-1}
+ \left(\sum_{x\in Y_B}\mathcal T_x I_n(J(B,x);A)\right),
+\end{equation}
+where $\pi_B^*$ is inflation on $H^2$. If $I_{n_0+1}(B;A)=I_{n_0}(B;A)$ for every $B\in\B$, then \eqref{eq:gen} and \eqref{eq:layer} hold for every $n\ge n_0+1$.
+\end{proposition}
+\begin{proof}
+The initial statement follows because $K=\St(m)$. Inflation from $F_B$ to $B_{n+1}$ factors through $T_B$. The kernel of the second inflation is \eqref{eq:image} by Lemmas~\ref{lem:exact} and \ref{lem:orbit}. Equation~\eqref{eq:In} gives the recursion. The update is deterministic and independent of depth, so equality at one step for the whole vector forces equality at all future steps.
+
+At depth $n+1$ the tuples of \eqref{eq:tuple} that occur are precisely the elements of
+\[
+ \ker\left(\bigoplus_{x\in Y_B}I_n(J(B,x);A)
+ \xrightarrow{\ \sum\mathcal T_x\ } H^2(T_B,A)\right).
+\]
+In fact choose representative characters for a tuple and form the invariant character on $\U$. Its extension to $B_{n+1}$ is equivalent to the vanishing of the displayed sum. Thus once the vector is stationary every attainable tuple is attained at depth $n_0+1$ already. The proof of Proposition~\ref{prop:generate} now applies with $N=n_0+1$.
+\end{proof}
+
+All computations in \eqref{eq:rec} are finite. There are at most
+$\sum_{B\in\B}\log_2 |H^2(F_B,A)|$ strict updates since the entries increase as subgroups. To obtain the initial finite data from $P$, discard any pattern having a child restriction of depth $D-1$ which is not the truncation of a surviving pattern. Repeat to stability. A surviving pattern can be extended recursively, as the child patterns need only agree on their specified overlaps. Equivalently one constructs compatible actions at successive depths by assigning the allowed local permutations in the new bottom layer. Every pattern of a genuine element survives. The finite image of $G$ at any requested depth is obtained by this extension procedure, or by truncation for depths below $D$. This covers a pattern group supplied with redundant patterns.
+
+Compute $G/\St(m+1)$ and $G/K$ in this way. Enumerating subgroups of the latter gives $\B$. The actions on $X$ and the section data modulo $K$ use only depth $m+1$. In particular, there is no infinite-subgroup membership test hidden in the determination of $J(B,x)$. To obtain $E$ in Section~\ref{sec:elementary} take $A=\QZ$, compute the stopping depth and take the least common multiple of the exponents of the finite groups $B_{n_0+1}^\ab$. This gives a uniform multiple of all the desired exponents.
+
+\section{Elementary divisors and exact exponents}
+
+For a prime power $p^i$ write $C_{p^i}$ for the cyclic group of order $p^i$ and set
+\[
+ u_i(B,n)=\log_p|C_n(B;C_{p^i})|,\qquad u_0(B,n)=0 .
+\]
+For each fixed $i$ apply Proposition~\ref{prop:step} with this coefficient group. Write $\Delta u_i(B,n)=u_i(B,n)-u_i(B,n-1)$ for $n>m$. Theorem~\ref{th:layers} gives the eventual recurrence on column vectors indexed by $\B$,
+\begin{equation}\label{eq:matrix}
+ \Delta u_i(n+1)=M\Delta u_i(n),\quad
+ M_{B,J}=|\{x\in Y_B:J(B,x)=J\}|.
+\end{equation}
+The same nonnegative integer matrix works for every coefficient group. Only the initial terms and the first guaranteed recurrence depth depend on $i$.
+
+\begin{proof}[Proof of Theorems~\ref{th:main} and \ref{th:rational}]
+Factor the integer $E$ just computed. For each $p\mid E$ it suffices to take $1\le i\le v_p(E)$ and set $u_{v_p(E)+1}=u_{v_p(E)}$. A cyclic summand of order $p^j$ contributes $\min(i,j)$ to $u_i$. Hence
+\[
+ a_{p,i}(B,n)=2u_i(B,n)-u_{i-1}(B,n)-u_{i+1}(B,n).
+\]
+The series for $u_i$ are rational by \eqref{eq:matrix}, with denominator dividing $(1-z)\det(1-zM)$. Their finite initial segments and recurrence starts are computable, giving the same conclusion for the displayed multiplicities. For each prime the largest $i$ with nonzero multiplicity series is the largest exponent index occurring at any finite depth. Equality to zero of a rational series is decidable. Taking the corresponding prime powers, with factor one if there are none, gives the exact exponent by separation in the finite quotients.
+
+Finally the logarithm to base $p$ of the order of the $p$-part of $B_n^\ab$ is $u_{v_p(E)}(B,n)$. These integers are nondecreasing since the abelianizations map onto one another. They stay bounded exactly when their first differences are eventually zero, equivalently when the difference series is a polynomial. If this holds for all primes, compute a common stabilization depth. All maps on the abelianizations thereafter are isomorphisms, and $B^\ab$ is the group at that depth. If it fails for one prime the topological abelianization is infinite.
+\end{proof}
+
+For level-transitive input the finiteness test at $B=\St(D-1)$ also decides the equivalent properties in Corollary~\ref{cor:radi}, by \cite[Corollary 2.15]{radi}. The finite procedure here is intended to establish decidability. Enumerating every subgroup and every cocycle table can be expensive.
+
+\section{A binary example with a genuine obstruction}
+
+Let $X=\{0,1\}$. Write $e_v\in\mathbb F_2$ for the local permutation at $v$, with one denoting the swap. Impose the condition
+\begin{equation}\label{eq:binary}
+ e_v=e_{v0}+e_{v1}\quad\text{at every vertex}.
+\end{equation}
+The labels add under composition after permutation of vertices, so the depth-two patterns form a subgroup. All admissible finite trees extend by choosing the two new labels in each pair with the required sum. Taking $m=1$ gives $K=\St(1)$, $G/K=C_2$, and $\B=\{G,K\}$. The group $G_2$ is cyclic of order four, since a root swap has square swapping both pairs of grandchildren and there are four admissible patterns. In particular $K_2=C_2$. Sections of $K$ at either child give all of $G$, since the only condition between the two sections is equality of their root labels. Thus in the order $G,K$ the matrix in \eqref{eq:matrix} is
+\[
+ M=\begin{pmatrix}1&0\\2&0\end{pmatrix}.
+\]
+
+For $A=\QZ$ the two obstruction groups at depth one are zero even in the ambient cohomology. For $C_2$ as quotient, a normalized cocycle is determined by its value on the pair of nonidentity elements, and that value can be divided by two in $\QZ$ to produce a coboundary. Consequently \eqref{eq:layer} holds from $n=2$ and $E=4$. Starting with $G_1=C_2$ and $K_1=1$ gives
+\[
+ \log_2|G_n^\ab|=n,\qquad
+ \log_2|K_n^\ab|=2n-3\qquad(n\ge2).
+\]
+
+With $A=C_2$ the obstruction $I_2(G;A)$ is nonzero. The nonzero character of $K_2$ is invariant but does not extend to $G_2=C_4$, since a homomorphism to $C_2$ kills the square of a generator. This accounts for all of $H^2(C_2,C_2)$ by the same one-entry calculation. As $I_n(K;A)=0$, the vector is stationary from depth two. We need one further initial term.
+
+At depth three the kernel of restriction to depth two consists of the independent double swaps $z_0,z_1$ at the pairs of bottom sibling sets in each first-level subtree. More explicitly $z_i$ swaps the children of both $i0$ and $i1$. A lift $g$ of a generator of $G_2$ permutes the four level-two vertices in a cycle. It interchanges $z_0,z_1$ by conjugation and satisfies $g^4=z_0z_1$, since the sum of the labels at level two equals the root label. Thus $G_3$ has order $16$, is generated by $g,z_0$ and has commutator subgroup $\langle z_0z_1\rangle$. Its abelianization is $C_4\times C_2$. The subgroup $K_3$ is the set of pairs in $C_4^2$ of equal parity, also $C_4\times C_2$. This gives $u_1(G,3)=u_1(K,3)=2$. Applying \eqref{eq:matrix} from $n=3$ and using the order formulas yields
+\[
+ G_n^\ab\simeq C_4\times C_2^{\,n-2},\qquad
+ K_n^\ab\simeq C_4\times C_2^{\,2n-5}\qquad(n\ge3).
+\]
+In contrast, any element with a root swap acts in a cycle of length $2^n$ at level $n$. Indeed, given a single cycle on one level, its return permutation on the children is the sum of the labels on that level. This sum stays one by \eqref{eq:binary}. The growth of orders in the tree action and the bounded exponent of the abelianizations thus coexist in the same example.
+
+\section*{Acknowledgment}
+Zirun Nie proposed seeking solutions to explicit open problems and asked for full proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript and carried out the finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{bs} I. Bondarenko and I. Samoilovych, On finite generation of self-similar groups of finite type, \href{https://arxiv.org/abs/1409.0125}{arXiv:1409.0125}, Theorem 3.
+\bibitem{hs} G. Hochschild and J.-P. Serre, Cohomology of group extensions, \emph{Trans. Amer. Math. Soc.} 74 (1953), 110--134.
+\bibitem{radi} S. Radi, Groups of finite type: classification and structural properties, \href{https://arxiv.org/abs/2509.03927}{arXiv:2509.03927}, 2025. See Theorem 1 and Conjecture 2 on pp.~3--4, Corollary 2.15 on p.~11 and Proposition 5.17 on p.~26.
+\end{thebibliography}
+\end{document}
