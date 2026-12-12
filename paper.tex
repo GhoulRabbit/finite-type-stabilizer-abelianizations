@@ -36,10 +36,10 @@
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Stabilizer characters of groups of finite type\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+Version 2, 13 December 2026\quad (first posted 13 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
-We prove Radi's torsion conjecture for the topological abelianization of the depth-$D-1$ stabilizer of a group of finite type of depth $D$. Its exponent is finite and computable from the defining pattern group. No transitivity or finite generation is required. A character on a finite truncation restricts to one invariant character per orbit of children. The obstructions to extending these characters lie in fixed finite groups. Once the obstruction images stabilize, every new character is a sum of transfers of characters from the preceding depth, modulo older characters. This yields a stationary recursion for the character layers and rational generating functions for all elementary divisor multiplicities of the finite abelianizations.
+We prove Radi's Conjecture~2 for the topological abelianization of the depth-$D-1$ stabilizer of a group of finite type of depth $D$. The abelianization has finite exponent, computable from the defining pattern group. The same conclusion holds for each open subgroup given on a finite level. No transitivity or finite generation is required. A character on a finite truncation restricts to one invariant character per orbit of children. The obstructions to extending these characters lie in fixed finite groups. Once the obstruction images stabilize, every new character is a sum of transfers of characters from the preceding depth, modulo older characters. This yields a stationary recursion for the character layers and rational generating functions for all elementary divisor multiplicities of the finite abelianizations. We verify the finite-exponent theorem for all open subgroups in Lean.
 
 \section{The torsion question}
 
@@ -295,8 +295,16 @@ At depth three the kernel of restriction to depth two consists of the independen
 \]
 In contrast, any element with a root swap acts in a cycle of length $2^n$ at level $n$. Indeed, given a single cycle on one level, its return permutation on the children is the sum of the labels on that level. This sum stays one by \eqref{eq:binary}. The growth of orders in the tree action and the bounded exponent of the abelianizations thus coexist in the same example.
 
+\section{Formal verification of the exponent bound}
+
+The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/tree/main/lean}{Lean development} proves the structural assertion of Theorem~\ref{th:main}. Here are the two forms of the result, in the namespace \texttt{PatternCharacters.RegularTree}. Set $D=m+1$. The theorem \texttt{radi} uses a pattern subgroup in the quotient of the full tree group by the stabilizer through depth $D$. It asserts finite order for every element in the topological abelianization at depth $m$. The theorems \texttt{pattern\_exponent} and \texttt{pattern\_open} take the patterns directly as a permutation subgroup on the set of words of length at most $D$. They give a common positive exponent for the prescribed stabilizer and, separately, for each open subgroup. If the permitted permutations include ones that do not preserve the tree, those permutations never occur in a section. The case $m=0$ is included.
+
+To see why the finite table argument works without a cohomology library, let $F=B/K$ and $q=|F|$. With $c=\partial f$ as in Section~\ref{sec:ob}, choose $u$ with $qu(a)=\sum_{e\in F}c(a,e)$. The formal proof records the whole table $c-\partial u$ with entries killed by $q$. If the tables for two characters agree, the difference of the adjusted functions $f-u$ is additive. On $K$ the constant terms from the choice of coset representatives cancel, since the difference vanishes at the identity. Thus equality of tables suffices for the subtraction in Proposition~\ref{prop:generate}. This argument needs no choice of canonical cohomology representatives.
+
+The proof constructs the tree group on finite words, checks the section identities, realizes the single-branch copies and equips the group with its level topology. Character separation in Mathlib and passage to the topological closure of the commutator subgroup finish the argument. The proof of the stopping test, the exact exponent algorithm, the elementary divisor formulas and the application of Radi's Theorem~1 are in the text. The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/blob/main/verify.py}{separate finite computation} tests the binary examples.
+
 \section*{Acknowledgment}
-Zirun Nie proposed seeking solutions to explicit open problems and asked for full proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript and carried out the finite checks.
+Zirun Nie proposed seeking solutions to explicit open problems and asked for full proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript and carried out the finite checks. For this revision Astra developed and checked the Lean proofs, including the concrete tree action, the transfer argument and the passage to the topological abelianization.
 
 \begin{thebibliography}{9}
 \bibitem{bs} I. Bondarenko and I. Samoilovych, On finite generation of self-similar groups of finite type, \href{https://arxiv.org/abs/1409.0125}{arXiv:1409.0125}, Theorem 3.
