@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -32,11 +28,18 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\C}{\mathcal C}
 \hypersetup{pdftitle={Stabilizer characters of groups of finite type},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Stabilizer characters of groups of finite type\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-Version 2, 13 December 2026\quad (first posted 13 December 2026)
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 We prove Radi's Conjecture~2 for the topological abelianization of the depth-$D-1$ stabilizer of a group of finite type of depth $D$. The abelianization has finite exponent, computable from the defining pattern group. The same conclusion holds for each open subgroup given on a finite level. No transitivity or finite generation is required. A character on a finite truncation restricts to one invariant character per orbit of children. The obstructions to extending these characters lie in fixed finite groups. Once the obstruction images stabilize, every new character is a sum of transfers of characters from the preceding depth, modulo older characters. This yields a stationary recursion for the character layers and rational generating functions for all elementary divisor multiplicities of the finite abelianizations. We verify the finite-exponent theorem for all open subgroups in Lean.

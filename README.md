@@ -24,7 +24,7 @@ The independent Python check enumerates all ten binary depth-two pattern subgrou
 
 Astra, the OpenAI Codex assistant, developed the proofs, wrote the manuscript, and implemented and checked the formalization. This is a preprint.
 
-PDF SHA-256 `01d824b174b483af958f61204431f61f93d22d426bfb502aae496357e2d034ac`.
+PDF SHA-256 `59575ac6d0cc6fdc93bdf2cc80e2f03c9aa461e3901d764e2f58abf2698f08a1`.
 
 ## Citation
 
