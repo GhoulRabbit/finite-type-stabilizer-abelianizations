@@ -16,6 +16,20 @@ RadArrows.lean  SHA-256 499a99bd570bf66aeb17698a2b11a06194bbc02c06f3bbf0283467e5
   PatternCharacters.Tower.sec_inv [Classical.choice, Quot.sound, propext]
   PatternCharacters.Tower.arrow_base [Classical.choice, Quot.sound, propext]
   PatternCharacters.Tower.arrow_other [Classical.choice, Quot.sound, propext]
+RadAssembly.lean  SHA-256 c0ebde33b24cc88d8639c50affd32c541b091985a586b28d180a2d3188362238
+  PatternLift.pin_comm [Classical.choice, Quot.sound, propext]
+  PatternLift.compare_coordinates [Classical.choice, Quot.sound, propext]
+  PatternLift.assemble [Classical.choice, Quot.sound, propext]
+  PatternLift.same_product_image [Classical.choice, Quot.sound, propext]
+RadConjugate.lean  SHA-256 07b7b9c9c06fd42f2219f806c9ba049c81fb79807acecd66becba4e4bc5a4e09
+  PatternLift.parallel_assembly [Classical.choice, Quot.sound, propext]
+  PatternLift.same_cut_image [Classical.choice, Quot.sound, propext]
+  PatternLift.conjugate_extension [Classical.choice, Quot.sound, propext]
+RadCut.lean  SHA-256 382062a94cb5a14cc2879895ff342c66d41c8b362e62bbecd8d1f727c10f1e79
+  PatternLift.glue [Classical.choice, Quot.sound, propext]
+RadDecide.lean  SHA-256 bb0f2e0a5d4e4f48db9d6e0bd5b24570375815d1744b564c96f453a2a0a36d8e
+  PatternLift.bounded_stop [Classical.choice, Quot.sound, propext]
+  PatternLift.count_test [Classical.choice, Quot.sound, propext]
 RadDefect.lean  SHA-256 baa5ac864fbeeb9b01b19ef30f526d2470d65505eb1e389b5ef19c5a9af82308
   PatternCharacters.finite_killed [Classical.choice, Quot.sound, propext]
   PatternCharacters.residue_mem [propext]
@@ -28,12 +42,40 @@ RadDefect.lean  SHA-256 baa5ac864fbeeb9b01b19ef30f526d2470d65505eb1e389b5ef19c5a
   PatternCharacters.short_bound [Classical.choice, Quot.sound, propext]
   PatternCharacters.patch_on [Classical.choice, Quot.sound, propext]
   PatternCharacters.finite_codes [Classical.choice, Quot.sound, propext]
+RadFixed.lean  SHA-256 e7c44cd596ba69373604facb38987cb13efc1f28e3cf1197ffcf7bea5fa75e30
+  PatternLift.localized [Classical.choice, Quot.sound, propext]
+  PatternLift.local_iff [Classical.choice, Quot.sound, propext]
+  PatternLift.high_fixes [Classical.choice, Quot.sound, propext]
+  PatternLift.local_open [Classical.choice, Quot.sound, propext]
+  PatternLift.local_index [Classical.choice, Quot.sound, propext]
+  PatternLift.local_distinct [Classical.choice, Quot.sound, propext]
+RadGrowth.lean  SHA-256 38c57decd7e4d85f972133f5266441b0c6f4ca98c61d747d0ff090d8fc794d0e
+  PatternLift.mon_grow [Classical.choice, Quot.sound, propext]
+  PatternLift.poly_grow [Classical.choice, Quot.sound, propext]
+  PatternLift.profile_mem [Quot.sound, propext]
+  PatternLift.profile_repeat [Classical.choice, Quot.sound, propext]
+  PatternLift.profile_step [Classical.choice, Quot.sound, propext]
+  PatternLift.mon_le []
+RadKernel.lean  SHA-256 1f7a77b44653eaa06937750fdbd64cf7f0fb8446f99b8a708972d740262aa6d3
+  PatternLift.common_floor [Classical.choice, Quot.sound, propext]
+  PatternLift.open_of_level [Classical.choice, Quot.sound, propext]
+  PatternLift.char_bound [Classical.choice, Quot.sound, propext]
+  PatternLift.character_floor [Classical.choice, Quot.sound, propext]
 RadMain.lean  SHA-256 a5a357d911778814f99754372f7298d364d95cf64091db11ac3aa30c2127e4a3
   PatternCharacters.RegularTree.pull_contains [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.common_exponent [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.open_abelianization [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.stabilizer_exponent [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.radi [Classical.choice, Quot.sound, propext]
+RadMarkers.lean  SHA-256 0727ee5dad406db5726410fbff4d7d95b7da9351d6bde5187ece07ba983728d9
+  PatternLift.code_extension [propext]
+  PatternLift.decode [propext]
+  PatternLift.every_orbit [Classical.choice, Quot.sound, propext]
+  PatternLift.displaced [propext]
+RadNecessary.lean  SHA-256 428b5b08bfd4ac3580cd7ec9b6c57d3b84f53e5c9d12cf114e6af6ccc88257d7
+  PatternLift.small_derived [Classical.choice, Quot.sound, propext]
+  PatternLift.small_finite_ab [Classical.choice, Quot.sound, propext]
+  PatternLift.pattern_necessary [Classical.choice, Quot.sound, propext]
 RadOrbit.lean  SHA-256 034c153185bad01c5b215ee9c7582bfe6db6b2ffa8c294002488ce1caf85db69
   PatternCharacters.Tower.assembled [Classical.choice, Quot.sound, propext]
   PatternCharacters.Tower.transfer_add [Classical.choice, Quot.sound, propext]
@@ -45,8 +87,19 @@ RadPattern.lean  SHA-256 bf4db1c186baea04143b406f6aa0948b45ab393dc73cc5510b8b080
   PatternCharacters.RegularTree.read_inv [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.box_ok [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.finite_type_power [Classical.choice, Quot.sound, propext]
+RadPolynomials.lean  SHA-256 046b4f5a481d25b162cc0f761b1dab2ab0dae2ce5e03dea444a348b547ae6075
+  PatternLift.mon_support [propext]
+  PatternLift.poly_support [Classical.choice, Quot.sound, propext]
+  PatternLift.support_mem [Quot.sound, propext]
+  PatternLift.support_equal [Classical.choice, Quot.sound, propext]
+  PatternLift.uniform_support [Classical.choice, Quot.sound, propext]
 RadPower.lean  SHA-256 33c591119dbb60782e66257edf6a04a877afe0e41a507a51b92e33adc6ccd104
   PatternCharacters.Tower.uniform_powers [Classical.choice, Quot.sound, propext]
+RadRecords.lean  SHA-256 7ebf18fc91ba6d6b6cdb2d46916b0f6076c422794eeba3c13dac583ec22c5f15
+  PatternLift.same_range [Classical.choice, Quot.sound, propext]
+  PatternLift.same_marked [Classical.choice, Quot.sound, propext]
+  PatternLift.same_loop [Classical.choice, Quot.sound, propext]
+  PatternLift.bounded_records [Classical.choice, Quot.sound, propext]
 RadRestriction.lean  SHA-256 8b66c1905d633239d7bfdc2c606a00db342027ea37b2b9bfe95d9011fe4fe3d8
   PatternCharacters.RegularTree.read_action [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.ker_restriction [Quot.sound, propext]
@@ -55,6 +108,18 @@ RadRestriction.lean  SHA-256 8b66c1905d633239d7bfdc2c606a00db342027ea37b2b9bfe95
   PatternCharacters.RegularTree.depth_zero [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.pattern_exponent [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.pattern_open [Classical.choice, Quot.sound, propext]
+RadSimultaneous.lean  SHA-256 2f80c70531cfee68620a430e9da876c5dbfa9dd6a942c7f96406cbf5aa955591
+  PatternLift.related_refl [Classical.choice, Quot.sound, propext]
+  PatternLift.related_symm [Classical.choice, Quot.sound, propext]
+  PatternLift.related_trans [Classical.choice, Quot.sound, propext]
+  PatternLift.choose_orbit [Classical.choice, Quot.sound, propext]
+  PatternLift.preserve_edges [Classical.choice, Quot.sound, propext]
+RadSmall.lean  SHA-256 478df048a26fe73ad76bff7a3df1c9dc4381efe982d08dd8327777591ce056ee
+  PatternLift.stable_layers [Classical.choice, Quot.sound, propext]
+  PatternLift.active_layer [Classical.choice, Quot.sound, propext]
+  PatternLift.bounded_open [Classical.choice, Quot.sound, propext]
+  PatternLift.moved_block [Classical.choice, Quot.sound, propext]
+  PatternLift.pattern_moved_block [Classical.choice, Quot.sound, propext]
 RadStabilization.lean  SHA-256 1aa2d5ec597d05dd9b050d42613fed0327a5d078ea9c55d37eb4fa7863355d91
   PatternCharacters.Tower.lower_outer [Classical.choice, Quot.sound, propext]
   PatternCharacters.Tower.stabilize [Classical.choice, Quot.sound, propext]
@@ -110,6 +175,13 @@ RadTree.lean  SHA-256 05d846872e9b3599bf9e1218c0cad30aedf9bebc59dbe6743ef7a0c35d
   PatternCharacters.RegularTree.section_one [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.section_mul [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.unique [Classical.choice, Quot.sound, propext]
+RadUniform.lean  SHA-256 ec95e0ead5934847a657c437b6a3a51d0a5afea5f7f96de7d33dff8529a2ac02
+  PatternLift.uniform_cut [Classical.choice, Quot.sound, propext]
+RadWords.lean  SHA-256 46dcd4286f3cf1e9f98079e217852c77081a3378ead463a6e3a2b34ae3646d36
+  PatternLift.defect_mem [propext]
+  PatternLift.marked_word [Classical.choice, Quot.sound, propext]
+  PatternLift.normal_word [Classical.choice, Quot.sound, propext]
+  PatternLift.kernel_word [Classical.choice, Quot.sound, propext]
 
-13 local modules passed.
+28 local modules passed.
 Exit status 0.

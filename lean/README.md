@@ -1,4 +1,6 @@
-# A common exponent for the abelianizations of open subgroups
+# Formal results for groups of finite type
+
+## Exponents of open-subgroup abelianizations
 
 Use the namespace `PatternCharacters.RegularTree`. A rooted tree automorphism is a permutation of all finite lists fixing the empty word and inducing a bijection of the children at every vertex. The sections are derived from its action. The alphabet is any finite type. Set D = m + 1, including m = 0.
 
@@ -9,6 +11,15 @@ Use the namespace `PatternCharacters.RegularTree`. A rooted tree automorphism is
 * [RadTower.lean](RadTower.lean), [RadArrows.lean](RadArrows.lean) and [RadOrbit.lean](RadOrbit.lean) work in the abstract recursion and prove the section action, orbit transfer identities and decomposition from copies. [RadStabilization.lean](RadStabilization.lean) proves stabilization and the uniform bound on characters. [RadPower.lean](RadPower.lean) uses character separation and yields approximation by the derived subgroup at every depth.
 
 The effective stopping algorithm, elementary-divisor generating functions, and the application of Radi's earlier equivalence theorem are proved in the paper. The numerical example also has separate checks in the repository root.
+
+## Additional statements in version 3
+
+The new files use the namespace `PatternLift`.
+
+* [RadFixed.lean](RadFixed.lean) localizes an element in a subtree and constructs the kernels of the section maps at fixed vertices. [RadSmall.lean](RadSmall.lean) shows that smallness of an infinite pattern group forces a level at which its designated stabilizer moves each vertex by some element. [RadKernel.lean](RadKernel.lean) bounds depths of characters by bounding indices of open kernels. [RadNecessary.lean](RadNecessary.lean) uses character separation to prove `small_derived`, `small_finite_ab` and `pattern_necessary`. The last statement gives both necessary tests in the concrete word-tree model.
+* [RadMarkers.lean](RadMarkers.lean) proves coverage under the local recoloring assumption and separation of the code sites. The proof in the paper supplies the group action realizing recoloring, the products on code sites, the localization of commutators and the density argument.
+* [RadRecords.lean](RadRecords.lean) gives finite signatures including the joint images of pairs. [RadWords.lean](RadWords.lean) constructs the frame for a finite transversal. [RadSimultaneous.lean](RadSimultaneous.lean) transports a single bounded record per orbit, respecting all edge equations. [RadAssembly.lean](RadAssembly.lean), [RadCut.lean](RadCut.lean) and [RadConjugate.lean](RadConjugate.lean) give the product and extension homomorphisms and verify the ranges. [RadUniform.lean](RadUniform.lean) proves `uniform_cut` simultaneously for all cuts of a fixed frame and filtration and all targets containing the given kernel. The hypotheses supply the group decomposition, marked defects, conjugations and an existing solution killing some level in each branch. This argument gives existence of the bound. The tree realization and the explicit bound via positive records are in Section 8 of the paper.
+* [RadPolynomials.lean](RadPolynomials.lean) treats arbitrary nondecreasing orbits of polynomials written as sums of monomials, with repetitions. The declaration `uniform_support` gives a common time bounded by the number of coordinates for any positive output. [RadGrowth.lean](RadGrowth.lean) bounds the time to repeat the pair of supports and strict-increase sets and proves that this pair evolves deterministically. [RadDecide.lean](RadDecide.lean) gives `count_test`. If two profiles at a and b coincide, a coordinate is bounded exactly when its values at a and b agree, in which case its final value has already been reached at a. The derivation of the particular polynomials, their application to embedding problems and the product and metric classification are in the paper.
 
 ## Reproduction
 
@@ -21,5 +32,5 @@ lake build
 lake env python verify.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 94 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
+The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 151 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
 

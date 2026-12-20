@@ -1,7 +1,8 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
-\usepackage{microtype}
+\usepackage{microtype,needspace}
+\numberwithin{equation}{section}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
@@ -39,45 +40,89 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Stabilizer characters of groups of finite type\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 13 December 2026
+\vspace{3pt}Version 3.0, 20 December 2026
 \end{center}
+
 \noindent\textbf{Abstract.}
-We prove Radi's Conjecture~2 for the topological abelianization of the depth-$D-1$ stabilizer of a group of finite type of depth $D$. The abelianization has finite exponent, computable from the defining pattern group. The same conclusion holds for each open subgroup given on a finite level. No transitivity or finite generation is required. A character on a finite truncation restricts to one invariant character per orbit of children. The obstructions to extending these characters lie in fixed finite groups. Once the obstruction images stabilize, every new character is a sum of transfers of characters from the preceding depth, modulo older characters. This yields a stationary recursion for the character layers and rational generating functions for all elementary divisor multiplicities of the finite abelianizations. We verify the finite-exponent theorem for all open subgroups in Lean.
+We decide topological finite generation for arbitrary groups of finite type on a regular rooted tree. For an infinite group with patterns of depth $D$, the exact requirements are finite topological abelianization of the level-$(D-1)$ stabilizer and absence of a finite orbit on the boundary. We construct finite-state generators by placing commutators on a prefix code meeting every sufficiently deep block orbit. In particular, finite generation, smallness and strong completeness are equivalent in this class. We prove Radi's torsion conjecture and compute the full profinite abelianization of every open subgroup. We decide whether two such abelianizations admit a bi-Lipschitz group isomorphism for the level metrics. We also give a uniform bound on the extra depth needed to solve finite embedding problems, depending only on the pattern group and the size of the kernel. For nonabelian kernels we record multiplication defects and conjugation constraints. These data give a polynomial recursion for the numbers of solutions.
 
-\section{The torsion question}
+\section{Finite generation and finite quotients}
 
-A finite group of allowed local patterns describes automorphisms of a tree at every depth. The action in a larger truncation can have elements of much larger order than the local patterns. Even a two-state constraint on a binary tree can force an element to act transitively on every level. We ask what remains of this growth in abelian quotients.
+Consider the infinite iterated wreath power of the alternating group $A_5$. With its natural action on five letters this group is topologically finitely generated. Adjoin one fixed letter to the alphabet and leave the local group unchanged. The resulting group is still perfect in the topological sense, but the local permutations along the fixed ray give a quotient $\prod_{n\ge0} A_5$. This example of Bondarenko and Samoilovych \cite[Remark 2]{bs} separates two obstructions to finite generation. One can have too many abelian characters, or one can have a sequence of small nonabelian images along a ray. We prove that these alternatives exhaust the obstructions for groups of finite type.
 
-Let $X$ be a finite alphabet with $d=|X|\ge2$. The vertices of the regular rooted tree are the words in $X^*$ and $T_n$ is the truncation through depth $n$. Use left actions and write $g(vw)=g(v)g|_v(w)$. For $D\ge1$ and $P\le\Aut(T_D)$ the group of finite type with pattern group $P$ is
+Let $X$ be a finite alphabet with $d=|X|\ge2$. The rooted tree $X^*$ consists of the finite words, and $T_n$ is its truncation through depth $n$. An automorphism $g$ acts on the left. Its section $g|_v$ is defined by $g(vw)=g(v)g|_v(w)$. For $D\ge1$ and $P\le\Aut(T_D)$ put
 \[
- G=G_P=\{g\in\Aut(X^*):(g|_v)|_{T_D}\in P\ \text{for every }v\in X^*\}.
+ G=G_P=\{g\in\Aut(X^*):(g|_v)|_{T_D}\in P\ \text{for all }v\in X^*\}.
 \]
-It is closed and self-similar, so all sections lie in $G$. Write $\St(n)$ for the kernel of its action on $T_n$. Throughout, $B^\ab=B/\overline{[B,B]}$ denotes the topological abelianization. Radi \cite[Conjecture 2 and Proposition 5.17]{radi} asks whether $\St(D-1)^\ab$ is torsion and proves that this is equivalent to finite exponent.
+This is a closed group, called a group of finite type or a finitely constrained group. All its sections belong to $G$. Let $\St(n)$ be the kernel of the action of $G$ on $T_n$. These kernels form a neighborhood base of the identity. Write
+\[
+ h=D-1,\qquad K_*=\St(h),\qquad B^\ab=B/\overline{[B,B]} .
+\]
+A profinite group is \emph{small} if it has only finitely many open subgroups of each index. It is \emph{strongly complete} if all its subgroups of finite index are open.
 
-\begin{theorem}\label{th:main}
-For every pattern group $P$, the group $\St(D-1)^\ab$ has finite exponent. More generally, the topological abelianization of every open subgroup of $G_P$ has finite exponent. Its exact exponent can be computed given $P$ and the subgroup specified on a finite level.
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:fg}
+For an infinite $G_P$ the following conditions are equivalent.
+\begin{enumerate}
+\item $G$ is topologically finitely generated.
+\item $G$ is strongly complete.
+\item $G$ is small.
+\item $K_*^\ab$ is finite and $G$ has no finite orbit on $X^{\mathbb N}$.
+\end{enumerate}
+These conditions are decidable from $P$. In the affirmative case one can construct a finite list of finite-state tree automorphisms generating a dense self-similar subgroup. Finiteness of $G$ itself is decidable.
 \end{theorem}
 
+For a level-transitive group, Bondarenko and Samoilovych \cite[Theorem 3]{bs} reduce generation to the presence of one full stabilizer layer in a finite derived group. Their proof uses transitivity to carry commutators from one vertex to every other vertex on the level. Without transitivity, even the number of orbits can grow exponentially. In Section~\ref{sec:code} we assign a color to each block of letters so that we can prescribe a color sequence inside any orbit. One prefix code then permits a separate commutator at every required site. Already for $D=1$ this gives a criterion for arbitrary permutation actions, complementing the transitive wreath-power case of \cite[Corollary 3]{bond}.
+
+The abelian obstruction is effective because all character orders are bounded. Radi \cite[Conjecture 2 and Proposition 5.17]{radi} asked whether $K_*^\ab$ is torsion and showed that this is equivalent to finite exponent.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:main}
+For every $P$, the topological abelianization of $K_*$ has finite exponent. The same holds for every open subgroup of $G$. The exact exponent can be computed from $P$ and the subgroup specified on a finite level.
+\end{theorem}
+
+\Needspace{5\baselineskip}
 \begin{corollary}\label{cor:radi}
-For a level-transitive group of finite type just-infiniteness, topological finite generation and strong completeness are equivalent.
+For a level-transitive group of finite type, just-infiniteness, topological finite generation, smallness and strong completeness are equivalent.
 \end{corollary}
 \begin{proof}
-Theorem~\ref{th:main} supplies the torsion hypothesis in \cite[Theorem 1]{radi}. Here strong completeness means that every subgroup of finite index is open, and just-infiniteness means that every nontrivial closed normal subgroup is open in the infinite group.
+Theorem~\ref{th:main} supplies the torsion hypothesis in \cite[Theorem 1]{radi}. Apply Theorem~\ref{th:fg} to include smallness. Just-infiniteness here means that every nontrivial closed normal subgroup of the infinite group is open.
 \end{proof}
 
-For $B$ open choose $m\ge D-1$ with $\St(m)\le B$ and put $B_n=B/\St(n)$ for $n\ge m$. For a prime $p$ and $i\ge1$ let $a_{p,i}(B,n)$ be the number of cyclic summands of order $p^i$ in the elementary divisor decomposition of $B_n^\ab$.
+Given an open subgroup $B$, fix $m\ge h$ with $\St(m)\le B$ and write $B_n=B/\St(n)$ for $n\ge m$. Let $a_{p,i}(B,n)$ count the cyclic factors of order $p^i$ in $B_n^\ab$, for primes $p$ and integers $i\ge1$.
 
+\Needspace{5\baselineskip}
 \begin{theorem}\label{th:rational}
-For every such $B$ the nonzero series
-\[
- \sum_{n\ge m}a_{p,i}(B,n)z^n
-\]
-are finite in number, rational and effectively computable. The algorithm also decides whether $B^\ab$ is finite, and computes it when finite.
+The nonzero series $\sum_{n\ge m}a_{p,i}(B,n)z^n$ are finite in number, rational and computable. One can decide whether $B^\ab$ is finite and compute it when finite.
 \end{theorem}
 
-Bondarenko and Samoilovych \cite[Theorem 3]{bs} gave a criterion for finite generation in the level-transitive case by asking when a new stabilizer layer lies in the derived group of a finite truncation of $\St(D-1)$. Our question concerns the abelian layers that can persist indefinitely, even if that criterion never holds. The recursion describes their elementary divisors, including for intransitive actions.
+To see what is missing, suppose a factor $C_p$ at level $n$ is the quotient of a factor $C_{p^2}$ at level $n+1$. The old order-$p$ character now admits a lift to order $p^2$. In Section~\ref{sec:delay} this happens to exponentially many factors at once, after an arbitrarily prescribed delay, and the resulting profinite product has no direct factor $C_p$ at all.
 
-We first give a finite generation argument for the character groups under transfer. It proves the exponent assertion without having to know when any finite sequence of obstruction groups stabilizes. We then compute exactly these groups by a recursion on the pattern, giving both the stopping test and the rational series. We include the elementary character calculation for the low-degree transgression of Hochschild and Serre \cite[Section III.4]{hs} in Section~\ref{sec:ob}.
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:product}
+One can compute the topological isomorphism type of $B^\ab$ as a product
+\[
+ \prod_{p,i} C_{p^i}^{\,\mu_{p,i}(B)},\qquad
+ \mu_{p,i}(B)\in\{0,1,2,\ldots,\aleph_0\},
+\]
+where only finitely many types occur. In particular one can decide isomorphism of the topological abelianizations of two given open subgroups, even for different pattern groups. The cyclic coordinates can be chosen with a computable bounded shift of the level filtration, as in Section~\ref{sec:product}.
+\end{theorem}
+
+The lift of a character is one case of a finite embedding problem. Given finite groups $E,Q$, a surjection $\rho:E\to Q$ with kernel $H$, and a homomorphism $\lambda:B_n\to Q$, we seek a continuous homomorphism $\varphi:B\to E$ whose composite with $\rho$ is the prescribed map. A solution is proper if $\varphi$ is surjective.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:uniform}
+There is a computable $c=c(P,|H|)$ with the following property. For every $n\ge h$, every $B$ containing $\St(n)$, and every problem as above, each solution can be replaced by a solution through $B_{n+c}$ with the same image in $E$. The replacement preserves the image of $\St(n)$ and of each individual copy of $K_*$ at depth $n-h$. The bound is independent of $n$, $B$, $Q$ and the action on $H$.
+\end{theorem}
+
+In particular, taking $B=G$, $n=h$ and $Q=1$ decides whether a given finite group is a continuous quotient of $G$. The point of uniformity is that the group above the cut can be arbitrarily large. At every vertex below it the local problem involves only maps into the same small kernel. The maps on different branches have to respect simultaneous conjugations, which we handle in Section~\ref{sec:bound}.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:count}
+For a fixed embedding problem and any specified image subgroup, the number of solutions through $B_{n+r}$ is a fixed polynomial in the entries of a vector obtained by iterating a polynomial map $r$ times. The map and initial vector depend only on $P,H$. All coefficients are nonnegative integers and all data are computable. One can decide whether there are infinitely many continuous solutions with that image and give the exact number otherwise. The sequence of counts is ultimately periodic modulo every positive integer.
+\end{theorem}
+
+The exponent proof and the computation of the finite abelianizations use orbit transfer and a low-degree transgression. We give the cocycle calculation explicitly, following the setting of Hochschild and Serre \cite[Section III.4]{hs}. The proofs of Theorems~\ref{th:uniform} and~\ref{th:count} use only the local copies and the pattern description. They apply to nonabelian kernels.
 
 \section{Local copies and the finite family of section groups}
 
@@ -144,6 +189,7 @@ By invariance the value of $\partial f$ depends only on the cosets. The resultin
 \]
 Changing the representatives adds a function of the coset to $f$ and leaves the cohomology class unchanged. Denote this class by $o_{B,V}(\theta)$. This is a homomorphism on invariant characters.
 
+\Needspace{5\baselineskip}
 \begin{lemma}\label{lem:exact}
 The obstruction $o_{B,V}(\theta)$ vanishes exactly when $\theta$ extends to a character of $B$. Its image on all invariant characters is the kernel of inflation from $H^2(F,A)$ to $H^2(B,A)$ for finite $B$. Both assertions hold with $B,V$ replaced by $B/W,V/W$ for $W\triangleleft B$ contained in $V$.
 \end{lemma}
@@ -157,7 +203,7 @@ For $B\in\B$ let $I_n(B;A)$ be the image of $o_{B,K}$ on $B$-invariant character
 \end{equation}
 As $n$ increases these groups increase inside a fixed finite group.
 
-\section{Why a uniform exponent exists}\label{sec:elementary}
+\section{A uniform bound on character orders}\label{sec:elementary}
 
 For each $\chi\in C_{n+1}(B;A)$ its restriction $\theta_x=\chi\circ\iota_x$ to $K$ is invariant under $J(B,x)$. Indeed conjugation by an element fixing $x$ acts there by its section. Record the finite tuple
 \begin{equation}\label{eq:tuple}
@@ -165,6 +211,7 @@ For each $\chi\in C_{n+1}(B;A)$ its restriction $\theta_x=\chi\circ\iota_x$ to $
 \end{equation}
 Among the tuples realized over all depths, pick a character of finite depth realizing each one. This is a finite choice for every $B\in\B$, so all the selected characters occur at some common depth $N\ge m+1$.
 
+\Needspace{5\baselineskip}
 \begin{proposition}\label{prop:generate}
 For all $n\ge N$ and $B\in\B$,
 \begin{equation}\label{eq:gen}
@@ -178,6 +225,7 @@ Given $\chi$ at depth $n+1$, subtract the selected character with the same tuple
 
 Take $A=\QZ$ and let $E$ be the least common multiple of the exponents of $C_N(B;A)$ for $B\in\B$. Formula~\eqref{eq:gen} shows by simultaneous induction that $E$ kills every character at every depth. Finite abelian groups are separated by their characters into $\QZ$, so $E$ kills the abelianization of every $B_n$. The preimage of $B_n'$ in $B$ is $[B,B]\St(n)$, whose intersection over $n$ is $\overline{[B,B]}$. Hence $B^\ab$ has exponent dividing $E$. Every open subgroup is covered by choosing $m$ large enough. This proves the structural assertion of Theorem~\ref{th:main} and already proves Corollary~\ref{cor:radi}.
 
+\Needspace{5\baselineskip}
 \begin{theorem}\label{th:layers}
 For fixed $A$ and all sufficiently large $n$, simultaneously for all $B\in\B$, orbit transfer induces an isomorphism
 \begin{equation}\label{eq:layer}
@@ -206,6 +254,7 @@ The orbit sum for a two-cocycle $c$ on $F_{J(B,x)}$ is
 \end{equation}
 This sends normalized cocycles to normalized cocycles and coboundaries to coboundaries. For the first assertion apply the cocycle identity to $\bar s(a,bey),\bar s(b,ey),\bar s(e,y)$ and sum over $y$, using \eqref{eq:arrows} and reindexing the term with $ey$. For the second, if $c=\partial f$ then \eqref{eq:sum} is the coboundary of $a\mapsto\sum_y f(\bar s(a,y))$. Write $\mathcal T_x$ also for the induced homomorphism on classes.
 
+\Needspace{5\baselineskip}
 \begin{lemma}\label{lem:orbit}
 On $B$-invariant characters of $\U$ trivial on $\St(n+1)$ the image of $o_{B,\U}$ in $H^2(T_B,A)$ is precisely
 \begin{equation}\label{eq:image}
@@ -223,6 +272,7 @@ Fix one choice at $x$ and set $J=J(B,x)$. On $J/\St(n)$ choose a function $f$ ex
 This is the pullback of \eqref{eq:sum}. Adding over the orbits proves the formula and every choice is available.
 \end{proof}
 
+\Needspace{5\baselineskip}
 \begin{proposition}\label{prop:step}
 Let $\pi_B:T_B\to F_B$ be the natural quotient map. Starting with $I_m(B;A)=0$, iterate
 \begin{equation}\label{eq:rec}
@@ -272,6 +322,307 @@ Finally the logarithm to base $p$ of the order of the $p$-part of $B_n^\ab$ is $
 
 For level-transitive input the finiteness test at $B=\St(D-1)$ also decides the equivalent properties in Corollary~\ref{cor:radi}, by \cite[Corollary 2.15]{radi}. The finite procedure here is intended to establish decidability. Enumerating every subgroup and every cocycle table can be expensive.
 
+\section{A prefix code for actions with several orbits}\label{sec:code}
+
+We now prove Theorem~\ref{th:fg}. In this section put $K=K_*$, so $m=h$. Write $\iota_v$ for the iterated copy at the word $v$. Formula~\eqref{eq:copies} gives
+\begin{equation}\label{eq:all-copies}
+ \St(h+j)=\prod_{v\in X^j}\iota_v(K).
+\end{equation}
+Thus $G$ is finite exactly when $K/\St(h+1)=1$. Indeed in that case consecutive stabilizers agree forever and have trivial intersection. In the other case each further quotient layer is nontrivial.
+
+First, finite generation implies strong completeness by Nikolov and Segal \cite[Theorem 1.1]{ns}. We give the short argument from strong completeness to smallness in our countably based case. If every subgroup of finite index is open, all abstract homomorphisms to a finite group $A$ are continuous. Their space is closed in $A^G$, hence compact, and countable since each map factors at some level. An infinite countable compact Hausdorff space has a sequence of distinct points converging to a point. Indeed, choose a nonisolated point, enumerate all other points and take successive finite intersections of closed neighborhoods excluding them. Compactness makes these intersections a neighborhood base. Pointwise convergence of homomorphisms to $A$ implies that their equalizers with the limit have Haar measure tending to one, by bounded convergence. A proper equalizer has measure at most $1/2$. This contradiction proves finiteness of the set of maps. The action on cosets in a symmetric group gives smallness.
+
+Smallness passes to $K$ by multiplication of indices. A small profinite group has finitely many continuous homomorphisms into each finite group, by considering their kernels. The exponent bound of Theorem~\ref{th:main} now gives finiteness of $K^\ab$. Indeed all its characters take values in one finite cyclic group and together separate its points.
+
+A finite boundary orbit exists exactly when $K$ fixes some ray. One direction uses $[G:K]<\infty$. In the other, the stabilizer of a ray in a finite orbit is closed of finite index, hence open. It contains $\St(h+j)$ for some $j$, so \eqref{eq:all-copies} shows that $K$ fixes the suffix following the first $j$ letters. If $v_i$ are the successive prefixes of a ray fixed by $K$, there are homomorphisms
+\[
+ K\longrightarrow G/\St(h+1),\qquad k\longmapsto (k|_{v_i})\St(h+1).
+\]
+For $i<j$ the $i$th map kills $\iota_{v_j}(K)$ and the $j$th does not, since $G$ is infinite. Their kernels in $K$ are open subgroups of index at most $|G/\St(h+1)|$, so this precludes smallness.
+
+The test for a fixed ray is finite. Use the graph with vertices $K\le B\le G$. For each letter $x$ fixed by $B$, draw an edge labeled $x$ from $B$ to $J(B,x)$. A word is fixed by $K$ exactly when its successive letters give a path from $K$, as follows by taking sections at fixed vertices. A directed cycle reachable from $K$ is the desired test. In the absence of a cycle one obtains an $L\ge1$ such that $K$ has no singleton orbit on $X^L$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:code}
+Put $Y=X^L$ and color the elements of $Y$ with two colors, $0$ and $1$, using both colors on every $K$-orbit. Let $\mathcal D$ consist of the nonempty block words having color sequence $0^j1$ for some $j\ge0$. For $z\in Y$ set $\mathcal S_z=\{uz:u\in\mathcal D\}$.
+\begin{enumerate}
+\item For $t\ge2$, every $K$-orbit on $X^{tL}$ meets $\bigcup_z\mathcal S_z$.
+\item Given $v=uz\in\mathcal S_z$, some $g\in K$ acts identically in the subtree at $v$ and carries the other subtrees rooted at $\mathcal S_z$ off the entire family of those subtrees.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Starting at the root, prescribe the first $t-1$ colors to be $0^{t-2}1$. Once a prefix $w$ has been chosen, the copy $\iota_w(K)$ changes the next block within its $K$-orbit while leaving the prefix alone. This realizes each prescribed color in turn.
+
+The words of $\mathcal D$ are pairwise prefix-incomparable. Choose $b_z\in K$ moving $z$. The element
+\[
+ g=\prod_{w\in\mathcal D,\ w\ne u}\iota_w(b_z)
+\]
+is well defined since the factors have disjoint subtrees and only finitely many affect any finite level. It fixes the whole subtree at $u$ and sends $wz$ to $w b_z(z)$ for every other $w$. No word in $\mathcal D$ other than $w$ is comparable to $w$. This proves the disjointness.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:fg}]
+Suppose condition (4) holds. Since $K^\ab$ is finite we can compute $k_0\ge h+1$ for which
+\[
+ \St(k_0-1)\le\overline{[K,K]}.
+\]
+For instance, take one plus a stabilization depth for $K_n^\ab$ from Theorem~\ref{th:rational}. Set $k_1=k_0+L-1$. Choose a full set $A$ of representatives of $K/\St(k_1)$ in $K$. Take as generators representatives for $G/\St(2L+k_0-1)$ and all the elements below.
+\[
+ p(a,z)=\prod_{w\in\mathcal D}\iota_{wz}(a)
+       \qquad (a\in A,\ z\in Y).
+\]
+Let $U$ be the subgroup generated by this list and the initial representatives. Suppose $U$ gives the full image through depth $n+k-1$, where $n=tL$, $t\ge2$ and $k_0\le k\le k_1$. These pairs cover all successive target depths $n+k$.
+
+Fix $v=uz$ at depth $n$ as in the lemma. Choose $s\in U$ agreeing with the element $g$ of part (2) through depth $n+k-1$. At depth $n+k$, only sites of length at most $n+k-1$ can contribute to $p(a,z)$. The images of all those sites under $s$ are exactly their images under $g$. Thus
+\[
+ [s p(a,z)s^{-1},p(b,z)]
+\]
+is supported at $v$ in the depth-$(n+k)$ quotient. Its section there is
+$[\,s|_v\,a\,(s|_v)^{-1},b\,]$ modulo $\St(k)$. The deeper action of $s$ at $v$ is unknown. However, $s|_v\in G$ normalizes both $K$ and $\St(k)$, and we use every residue of $K/\St(k)$ for each of $a,b$. The sections therefore generate the full derived subgroup of $K/\St(k)$. In particular we get the copy of $\St(k-1)/\St(k)$ at $v$.
+
+The image of $U$ already moves $v$ to every point of its $G$-orbit. The transported layer is the same full layer there by normality. Part (1) of the lemma supplies a site in each orbit. By \eqref{eq:copies} the product of all these layers is $\St(n+k-1)/\St(n+k)$, proving the induction step.
+
+The representatives can be chosen finite-state, meaning that they have finitely many distinct sections. For each realized depth-$h$ truncation choose one allowed continuation by a single level. Recursively use the same choice at every vertex with that truncation, with the trivial choice for the identity. This finite rule extends any prescribed finite action by starting it at the bottom boundary. Each $p(a,z)$ also has finitely many sections. Up to a code word it suffices to remember the current partial block and whether the first color $1$ has appeared. After matching the final block $z$ one follows the sections of $a$. All rejected continuations have trivial sections. Adjoining the sections of these finitely many generators gives a finitely generated self-similar dense subgroup. This also finishes the algorithmic assertions.
+\end{proof}
+
+In particular, for a nontrivial $P\le\Sym(X)$ the infinite wreath power on $X$ is topologically finitely generated exactly when $P$ is perfect and has no fixed letter. Indeed $K=G$ and a fixed ray exists precisely when there is a fixed letter. If $P$ is perfect so are all finite iterates, by extension. If $P$ has a nontrivial character, summing it over the vertices of each level gives independent characters at all depths.
+
+\section{Finite embedding problems with a uniform depth bound}\label{sec:bound}
+
+Continue to take $K=K_*$. Put $F=G/K$ and $T=G/\St(h+1)$. Fix representatives $r(a)\in G$ for $a\in F$ by the continuation rule of Section~\ref{sec:code}. Thus $r(1)=1$ and every first section of $r(a)$ is another chosen representative. The representatives need not form a subgroup. When $h=0$ there is just the trivial representative.
+
+\subsection{Relations between different branches}
+
+Let $R=\langle r(a):a\in F\rangle$ be the abstract subgroup generated by the representatives. Write
+\[
+ \delta(a,b)=r(a)r(b)r(ab)^{-1},\qquad M=R\cap K.
+\]
+The subgroup $M$ is generated by the $\delta(a,b)$. In fact a word in the $r(a)$ can be reduced from the left to $w r(s)$ with $w$ a word in the defects. The two steps are
+\begin{align*}
+ r(s)r(a)&=\delta(s,a)r(sa),\\
+ r(s)r(a)^{-1}&=\delta(sa^{-1},a)^{-1}r(sa^{-1}).
+\end{align*}
+A word representing an element of $M$ ends with $s=1$. In particular, evaluating a homomorphism $f:K\to H$ on a conjugate of a defect by a word in $R$ requires only the defect values. This is the reason for using the same representatives at all sites.
+
+Fix the finite kernel $H$. A record for a continuous homomorphism $f:K\to H$ consists of
+\begin{enumerate}
+\item its exact image $D_f\le H$,
+\item all values $f(\delta(a,b))$,
+\item a list of required pairs $(s,\beta)\in F\times\Aut(H)$ for which
+\begin{equation}\label{eq:positive}
+ f(r(s)kr(s)^{-1})=\beta(f(k))\qquad (k\in K).
+\end{equation}
+\end{enumerate}
+A map satisfying further pairs is also counted by this record. The list is a subset, with no ordering or repetition. Only the pairs requested of a given map will be used. In particular, if $w\in R$ and we require $f(wkw^{-1})=\gamma(f(k))$, write $w=t r(s)$ with $t\in M$ and request the pair $(s,\operatorname{Ad}(f(t)^{-1})\circ\gamma)$. Here $\operatorname{Ad}(a)$ denotes conjugation $x\mapsto axa^{-1}$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:forest}
+Let a finite graph have at each vertex $i$ an unknown homomorphism $f_i:K\to H$. Prescribe the image at every vertex, evaluations on finitely many given words in $M$, and equations on edges of the form
+\begin{equation}\label{eq:edge}
+ f_j(wkw^{-1})=\beta(f_i(k))\qquad (k\in K),\qquad
+ w\in R,\quad\beta\in\Aut(H).
+\end{equation}
+For every $d\ge0$, the number of assignments killing $\St(h+d)$ at all vertices is a polynomial with nonnegative integer coefficients in the counts of maps at that depth realizing individual records. The polynomial is computable from the constraints, independently of $d$.
+\end{lemma}
+
+\begin{proof}
+Choose a root $o$ and a spanning tree in each component. An edge may be reversed by inverting $w$ and $\beta$. The tree equations determine
+\[
+ f_i(k)=\beta_i\bigl(f_o(w_i^{-1}kw_i)\bigr)
+\]
+for known $w_i\in R$ and $\beta_i\in\Aut(H)$. Conjugation preserves every level stabilizer, so the same depth works throughout. An additional edge $i\to j$ imposes the loop equation at $o$ with word $w_j^{-1}ww_i$ and automorphism $\beta_j^{-1}\beta\beta_i$. These include loops at the root itself. Fix the exact image and all defect values at the root. The images and evaluations on $M$ everywhere else are now determined, since $R$ normalizes $M$. Check them, and convert each loop to a pair in \eqref{eq:positive}. The surviving root count is the count of a single record. Summing over exact root data counts each assignment once, because the list of requirements is fixed by those data and the chosen trees. Multiply the answers for different components.
+\end{proof}
+
+\subsection{Recovering a homomorphism above a cut}
+
+For $n\ge h$ set $V=X^{n-h}$. Every $a\in G/\St(n)$ has a representative $v_a$ with the prescribed action through level $n-h$ and with sections at $i\in V$ of the form $r(q_{a,i})$. Indeed the $q_{a,i}\in F$ are determined by $a$. Starting with any lift, multiply on the left by an element of $\St(n)$ to replace all sections by their representatives, using \eqref{eq:all-copies}. Thus $v_1=1$. In the factorization
+\[
+ v_a v_b=\left(\prod_{i\in V}\iota_i(d_i(a,b))\right)v_{ab},
+\]
+all $d_i(a,b)$ lie in $M$. At the output site $abj$ the defect is $\delta(q_{a,bj},q_{b,j})$. These formulas also cover $n=h$, with a single site at the empty word.
+
+Suppose $B\supseteq\St(n)$ and we are given the problem of Theorem~\ref{th:uniform}. Identify $H$ with its copy in $E$. Choose $e_a\in E$ above $\lambda(a)$ for $a\in B_n$, with $e_1=1$. A lift taking $v_a$ to $e_a$ amounts exactly to maps $f_i:K\to H$ satisfying all three identities below.
+\begin{align}
+ [f_i(K),f_j(K)]&=1\quad(i\ne j),\label{eq:comm}\\
+ f_{ai}\bigl(r(q_{a,i})kr(q_{a,i})^{-1}\bigr)
+   &=e_a f_i(k)e_a^{-1},\label{eq:transport}\\
+ \prod_{i\in V} f_i(d_i(a,b))&=e_a e_b e_{ab}^{-1}.\label{eq:mult}
+\end{align}
+Indeed the value on $(\prod_i\iota_i(k_i))v_a$ must be $(\prod_i f_i(k_i))e_a$. This expression is unambiguous by \eqref{eq:comm}. To multiply two such expressions, move the first representative past the next tuple using \eqref{eq:transport}, then multiply representatives using \eqref{eq:mult}. This proves sufficiency. Necessity follows by applying a homomorphism to the same identities in $B$.
+
+We may choose exact images and defect values for the $f_i$ before checking \eqref{eq:comm} and \eqref{eq:mult}. Equation~\eqref{eq:transport} then has the form \eqref{eq:edge}, since $H$ is normal in $E$. The total image is generated by the chosen images and the $e_a$, and the image of $\St(n)$ is the product of the images at the sites. By \eqref{eq:all-copies}, a lift factors through $B_{n+d}$ exactly when all $f_i$ kill $\St(h+d)$. Hence the number of such lifts with any specified image is a polynomial in the record counts at depth $h+d$. This remains true if we prescribe the $e_a$ and the images on all the individual sites.
+
+\subsection{An iteration depending only on the local pattern and the kernel}
+
+Index a column vector $z_d$ by the records above. Its coordinate at a record is the number of homomorphisms $K\to H$ realizing the record and killing $\St(h+d)$. At $d=0$ the only possible map is trivial, giving $z_0$ explicitly. We show
+\begin{equation}\label{eq:poly}
+ z_{d+1}=P_H(z_d)
+\end{equation}
+for a computable vector of polynomials with nonnegative integer coefficients.
+
+Use the preceding cut at $n=h+1$, with $B=K$ and target $H$ over the trivial quotient. Write $U=K/\St(h+1)\le T$ and $u_\theta=v_\theta$ for the chosen representatives of $\theta\in U$. To count a parent record for $f:K\to H$, choose the values $f(u_\theta)$ and the exact child images and defect tables. Equations \eqref{eq:comm}--\eqref{eq:mult} and the specified parent image have already been handled. It remains to impose the parent defect values and the positive pairs.
+
+For any word $y$ in the $u_\theta^{\pm1}$ and $r(a)^{\pm1}$ belonging to $K$, compute its residue $\theta$ in $U$. All its first sections lie in $R$, since the sections of the letters and their inverses lie there. Thus $y u_\theta^{-1}$ has all first sections in $M$. Its value under $f$ is determined by the child tables. This evaluates $f(y)$ using also $f(u_\theta)$. In particular we can check every parent value $f(\delta(a,b))$.
+
+For a requested pair $(s,\beta)$ it suffices to check \eqref{eq:positive} on all $u_\theta$ and on the first-level copies of $K$. The former use the word calculation for $r(s)u_\theta r(s)^{-1}$. On the copy at $i$ we obtain the edge to $r(s)i$ with word $r(s)|_i$ and automorphism $\beta$. Lemma~\ref{lem:forest} therefore counts exactly the possible families for each choice of the data. Each parent map specifies its own values on $u_\theta$ and the exact images and defect tables on the copies. Thus the summands are disjoint, even though a map can realize many records with different lists of required pairs. This proves \eqref{eq:poly}.
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+The sets of positive coordinates of $z_d$ increase with $d$. Since all coefficients in \eqref{eq:poly} are nonnegative, the next set is a fixed function of the current set. Thus one equality gives permanent stability, at a time $c_H$ bounded by the number of records. For example, if $b=|H|$ and $q=|F|$, we may take
+\[
+ c(P,b)=2^b b^{q^2}\,2^{q b!}.
+\]
+This counts possible image subsets, tables and lists using $|\Aut(H)|\le b!$. One can use the actual first stationary step instead.
+
+Every continuous solution occurs at a finite depth. Fix its $e_a$ and its site images. The polynomial above the cut for these choices is positive at some $z_d$. Hence it is positive at $z_{c_H}$, as its positivity only uses the support. This gives the required solution, including all the prescribed images.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+For the polynomial above the cut, sum over the choices giving the prescribed image. Formula~\eqref{eq:poly} proves the iteration claim. Reduction modulo a positive integer gives a deterministic orbit in a finite set and proves ultimate periodicity.
+
+For finiteness, include the output polynomial as one extra coordinate computed from the previous vector, initialized at zero. This shifts the output by one step. The integer coordinates are nondecreasing, since inflation preserves images, values and all requested pairs. After the support stabilizes, discard identically zero coordinates and all monomials involving them. Draw $j\to i$ if the surviving polynomial for coordinate $i$ depends on variable $j$. For $d$ in this stable range let $S_d$ consist of the coordinates strictly increasing from step $d$ to $d+1$. Then $S_{d+1}$ is precisely the set of endpoints of edges starting in $S_d$. Indeed a monomial on positive integers increases strictly if any factor increases, and no summand decreases. Iterate these subsets until one repeats. A coordinate is unbounded exactly when it occurs on the periodic part of this sequence of subsets. Otherwise its final value has already been reached. This decides the question, since the continuous solutions form the union of the nested finite-level sets.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{corollary}\label{cor:h2}
+Let $A$ be a finite abelian $B_n$-module, with arbitrary action. In continuous cohomology
+\[
+ \ker\bigl(H^2(B_n,A)\longrightarrow H^2(B,A)\bigr)
+ =
+ \ker\bigl(H^2(B_n,A)\longrightarrow H^2(B_{n+c(P,|A|)},A)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+For a normalized cocycle $u$, give $A\times B_n$ the product
+$(a,s)(b,t)=(a+s b+u(s,t),st)$. A lift of the quotient map has the form $x\mapsto(-f(x),\bar x)$ and is multiplicative just when the inflated cocycle is the coboundary of $f$. Apply Theorem~\ref{th:uniform} to this extension.
+\end{proof}
+
+\section{Cyclic factors of the full profinite abelianization}\label{sec:product}
+
+Return to any $m\ge h$ and the family $\B$ at that depth. Write $\mathcal X_B=\Hom_{\rm cont}(B,\QZ)$. We give the construction of the coordinates directly, so that we can keep track of their depths. For the general dual classification of countably based profinite abelian groups see Kiehlmann \cite{kie}.
+
+Fix $p\mid E$, with $E$ the uniform multiple from Section~\ref{sec:effective}, and put $e=v_p(E)$. In the following definitions $C_{p^j}$ is $\mathbb Z/p^j\mathbb Z$, and reduction is the usual map to $\mathbb F_p$. Define
+\begin{align*}
+ V_j(B)&=\operatorname{red}\Hom_{\rm cont}(B,C_{p^j}),\\
+ V_j(B,n)&=V_j(B)\cap C_n(B;\mathbb F_p),\qquad 1\le j\le e+1 .
+\end{align*}
+The character being reduced may have depth greater than $n$. Identify $C_{p^j}$ with the subgroup of $\QZ$ generated by $1/p^j$. Then
+\[
+ V_j(B)=(p^{j-1}\mathcal X_B)[p],\qquad V_{e+1}(B)=0 .
+\]
+Here $[p]$ denotes the kernel of multiplication by $p$. Indeed reduction is multiplication by $p^{j-1}$ in these coordinates, and any preimage of a character killed by $p$ is killed by $p^j$. The spaces $V_j$ decrease with $j$. Each $V_j(B,n)$ can be computed by reducing characters from $B_{n+c}$, by Theorem~\ref{th:uniform} applied to reduction onto $\mathbb F_p$. One may take
+\[
+ c=\max_{1\le j\le e} c(P,p^{j-1})
+\]
+for the whole prime. In a finite calculation one may instead use the first stationary support in the proof of that theorem.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:height}
+For all sufficiently large $n$, with a computable threshold, transfer gives
+\[
+ \bigoplus_{x\in Y_B}
+ \frac{V_j(J(B,x),n)}{V_j(J(B,x),n-1)}
+ \ \simeq\
+ \frac{V_j(B,n+1)}{V_j(B,n)}
+\]
+simultaneously for all $B\in\B$ and $j$.
+\end{lemma}
+\begin{proof}
+Choose a common generation depth $N$ from Proposition~\ref{prop:step} for $C_{p^j}$, $1\le j\le e$. Take $\chi\in V_j(B,n+1)$, $n\ge N$, and choose a continuous lift $\psi$. Apply \eqref{eq:gen} successively to the older summand until reaching depth $N$. Adding transfers from the same orbit gives
+\[
+ \psi=\psi_0+\sum_x\tr_x\psi_x,\qquad
+ \psi_0\in C_N(B;C_{p^j}).
+\]
+At this point the $\psi_x$ may have large depth. Reduce the identity and evaluate on $\iota_x(\St(n))$. The left side vanishes there, the old term vanishes, and the only remaining term is the reduction of $\psi_x$ on $\St(n)$. Thus $\operatorname{red}\psi_x\in V_j(J(B,x),n)$. This gives surjectivity. Conversely transfer commutes with reduction, so it preserves liftability. Restriction to $\iota_x(\St(n-1))$ gives injectivity exactly as in Theorem~\ref{th:layers}.
+\end{proof}
+
+Set
+\begin{equation}\label{eq:mu}
+ b_{p,j}(B,n)=\dim_{\mathbb F_p}V_j(B,n)-\dim_{\mathbb F_p}V_{j+1}(B,n).
+\end{equation}
+These integers are nondecreasing in $n$ since the quotient of the two spaces embeds into $V_j(B)/V_{j+1}(B)$. By Lemma~\ref{lem:height} their first differences satisfy the same eventual recurrence \eqref{eq:matrix}. We can therefore compute their rational series, decide boundedness and compute the final value when bounded.
+
+\begin{proof}[Proof of Theorem~\ref{th:product}]
+Put $V_j(B,m-1)=0$. For each $n\ge m$ and $1\le j\le e$ choose representatives of a basis of
+\begin{equation}\label{eq:birth}
+ \frac{V_j(B,n)}{V_j(B,n-1)+V_{j+1}(B,n)}.
+\end{equation}
+The dimension is the increase in $b_{p,j}$ at $n$, taking its preceding value to be zero at the start. This follows by intersecting the two summands of the denominator, which gives $V_{j+1}(B,n-1)$. For fixed $j$, the representatives through $n$ project to a basis of $V_j(B,n)/V_{j+1}(B,n)$. Descending on $j$, all the representatives of indices at least $j$ chosen through $n$ form a basis of $V_j(B,n)$. Refer to $n$ in \eqref{eq:birth} as the birth level of each chosen representative $x$.
+
+For $x$ of index $j$ and birth level $n$ choose $y_x$ at depth at most $n+c$ with $p^{j-1}y_x=x$. It has order exactly $p^j$. These cyclic groups form a direct sum. Indeed in any nontrivial finite relation, choose the largest order $p^t$ of a nonzero term and multiply by $p^{t-1}$. The surviving terms give a nontrivial relation among the $x$.
+
+They span the $p$-primary part. For a character $\psi$ killed by $p^t$ and of depth at most $n$, express $p^{t-1}\psi$ in the basis of $V_t(B,n)$. A basis element of index $j\ge t$ is $p^{t-1}(p^{j-t}y_x)$. Subtract the resulting linear combination of $p^{j-t}y_x$ from $\psi$. The remainder is killed by $p^{t-1}$ and has depth at most $n+c$. Repeating gives an expression using birth levels at most $n+(t-1)c$.
+
+Consequently
+\[
+ \mu_{p,j}(B)=\dim_{\mathbb F_p}V_j(B)/V_{j+1}(B)
+             =\sup_{n\ge m} b_{p,j}(B,n),
+\]
+with unbounded supremum interpreted as $\aleph_0$. These are intrinsic invariants. Dualizing the direct sums gives the asserted product. Concretely the evaluation map from $B^\ab$ to the product is injective by character separation and onto every finite subproduct by independence. A proper image in a finite subproduct would be annihilated by a nonzero character. Compactness therefore makes the evaluation map a topological isomorphism.
+\end{proof}
+
+On the character side let $D_n$ consist of all characters of depth at most $n$, and $U_n$ of all combinations of coordinates born through $n$, using all primes. The preceding construction proves
+\begin{equation}\label{eq:shift}
+ U_n\subseteq D_{n+C},\qquad D_n\subseteq U_{n+C}
+\end{equation}
+for a computable $C$, for instance the maximum of $ec$ over the primes (zero for the trivial group). Primary components of a character have no greater depth, since they are integer multiples of that character. Taking annihilators in \eqref{eq:shift} compares the original filtration with the coordinate filtration in both directions.
+
+\subsection{Isomorphisms that respect depth up to a bounded shift}
+
+Give $B^\ab$ the level metric in which the distance between distinct points is $2^{-n}$ when $n$ is the largest level at which their images agree in $B_n^\ab$. For $0\le n<m$ use $B_n=B/(B\cap\St(n))$. These are the same neighborhoods as the annihilators of $D_n$.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:metric}
+It is decidable whether two such topological abelianizations admit a bi-Lipschitz group isomorphism for their level metrics.
+\end{theorem}
+\begin{proof}
+Write $b(n),b'(n)$ for the two sequences \eqref{eq:mu} for one type $(p,j)$, extending by zero below their starting levels and for absent types. The necessary and sufficient test is that for some fixed nonnegative integer $s$,
+\begin{equation}\label{eq:metric}
+ b(n)\le b'(n+s),\qquad b'(n)\le b(n+s)
+\end{equation}
+for every $n$ and every type. Indeed the dual of a bi-Lipschitz group isomorphism and its inverse increase depth by at most an additive constant. Increase the shift to exceed both initial levels if necessary. The two dual maps preserve the intrinsic spaces $V_j$, so they give injections of the corresponding subquotients at the shifted levels. Conversely, list cyclic coordinates of each type in increasing order of birth with repetitions. The inequalities give equal lengths and a difference of at most $s$ between paired birth levels. Pairing the factors in order gives an isomorphism, which has bounded shift in each direction by \eqref{eq:shift}. This is precisely the metric condition.
+
+It remains to decide \eqref{eq:metric}. Bounded sequences must both be bounded and have the same final value. For an unbounded nondecreasing rational-series sequence the following data suffice. Write the partial fraction expansion of its generating function, and expand the coefficients of the fractions. For large $n$,
+\[
+ b(n)=\lambda^n n^a\bigl(T(n)+O(1/n)\bigr),\qquad
+ T(n)=\sum_{\ell=1}^u c_\ell\omega_\ell^n.
+\]
+Here $\lambda\ge1$ is the largest modulus of a reciprocal pole, $a+1$ is the largest pole order at that modulus, and the $\omega_\ell$ are distinct numbers of modulus one. All $c_\ell$ are nonzero and $T$ is real. These data are algebraic and computable.
+
+If $\lambda>1$, then $b(n)$ is bounded above and below by positive multiples of $\lambda^n n^a$. For the lower bound, at least one of $T(n),\ldots,T(n-u+1)$ has absolute value bounded away from zero uniformly in $n$. The vector of these values is a fixed invertible Vandermonde matrix applied to $(c_\ell\omega_\ell^n)_\ell$. Use nonnegativity of $b$ at that index and monotonicity up to $n$. Thus two exponential sequences satisfy \eqref{eq:metric} precisely when their $\lambda$ and $a$ agree. A fixed shift then absorbs any constant factor.
+
+If $\lambda=1$, unboundedness requires $a\ge1$. Monotonicity gives $T(n+1)-T(n)\ge-O(1/n)$. Since $T$ is bounded, summing the negative and positive parts separately gives
+$\sum_{n\le N}|T(n+1)-T(n)|=O(\log N)$. The mean square of the difference tends to zero. Expanding the square and summing geometric series makes the same limit
+$\sum_\ell |c_\ell(\omega_\ell-1)|^2$. Hence $T$ is a positive constant $c_0$ and $b(n)=c_0 n^a+O(n^{a-1})$. In this case \eqref{eq:metric} holds precisely when the degrees and leading coefficients agree. A sufficiently large shift in the leading term absorbs the two error terms, and a further shift covers the finite initial segments. Exponential and polynomial growth cannot match. There are finitely many types, so the algebraic comparisons decide the test.
+\end{proof}
+
+\section{Finite factors that disappear after a prescribed delay}\label{sec:delay}
+
+Fix a prime $p$ and an integer $\ell\ge1$. Let $A=C_p\times C_{p^2}$ act regularly on itself and fix a further letter $*$. Thus $X=A\sqcup\{*\}$. Write $(a_v,b_v)\in A$ for the local permutation at a vertex $v$, in additive coordinates. Impose the relation
+\begin{equation}\label{eq:delay}
+ a_v=b_{v*^\ell}\pmod p .
+\end{equation}
+This defines a pattern group of depth $\ell+1$. Indeed tree automorphisms with the indicated labels carry $v*^\ell$ to $g(v)*^\ell$, so composition preserves the relation. At level $n$ the free data are the $b_v$ for $|v|<n$ and the $a_v$ for $\max(0,n-\ell)\le |v|<n$. Every choice extends. Each of these last $a_v$ prescribes a residue at a different vertex below the truncation. All other new $b$-labels can be chosen freely and then \eqref{eq:delay} supplies the $a$-labels.
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:delay}
+For this group the level and full abelianizations are
+\[
+ G_n^\ab\simeq
+ C_{p^2}^{\,2^n-1}\times C_p^{\,2^n-2^{\max(0,n-\ell)}},
+ \qquad
+ G^\ab\simeq\prod_{i\ge1} C_{p^2}.
+\]
+For every $n\ge1$ some order-$p$ character at level $n$ lifts to $C_{p^2}$ at level $n+\ell$ and at no smaller level.
+\end{proposition}
+\begin{proof}
+Two vertices have the same mask if they have the same star positions at the same depth. There are $2^j$ masks at depth $j$. The action preserves masks, and the sums of each free label over a mask are homomorphisms. They give a surjection to the indicated finite product by independence of the data.
+
+For the reverse bound, use one generator $B_w$ for each free $b_w$, setting that coordinate to one and all other free coordinates to zero. If $w=v*^\ell$, this also sets $a_v$ to one. The local action at $v$ fixes the branch leading to $w$, so the two local permutations commute and $B_w$ has order $p^2$. A generator $A_v$ for a free $a_v$ has order $p$. These elements generate. To check this, cancel the shallowest nonzero labels of a given element by left multiplication. Once the preceding levels are clear the element fixes the current level pointwise. At a vertex $v$, a free $a_v$ is cleared directly. For a dependent $a_v$ use a power of $B_{v*^\ell}$. If $v$ does not end in $\ell$ stars, $B_v$ clears $b_v$ without affecting any other label at or above $v$. If $v=u*^\ell$, the already cleared label $a_u$ forces $b_v$ to be a multiple of $p$. A power of $B_v^p$ then clears it without changing $a_u$. 
+
+All generators of one kind and one mask are conjugate. To change an ordinary letter after a prefix $u$, use a local translation at $u$. Its second component is implemented by $B_u$, whose possible extra action at an ancestor fixes the subtree at $u$. For its first component use $A_u$ or $B_{u*^\ell}$, whose extra action in the latter case is in the star branch. Neither extra action interferes with the two source and target ordinary branches. Thus conjugation moves a generator at the chosen word to the same generator at the translated word, transporting its linked ancestor as well if there is one. In that case the letter being changed precedes the final $\ell$ stars. Changing the differing letters in order proves the claim. The orders and number of these generators in the abelianization give the matching upper bound.
+
+A sum of $a$-labels over a mask is the reduction of the sum of $b$-labels over that mask followed by $\ell$ stars. The finite descriptions therefore give, in the limit, independent order-$p^2$ coordinates indexed by all finite masks, with every $a$-sum determined by them. Finally $a_{*^{n-1}}$ lifts by $b_{*^{n+\ell-1}}$. At level $n+\ell-1$ the former coordinate is still free, with an order-$p$ generator on which it takes value one. Every homomorphism to $C_{p^2}$ maps that generator to a multiple of $p$, ruling out an earlier lift.
+\end{proof}
+
 \section{A binary example with a genuine obstruction}
 
 Let $X=\{0,1\}$. Write $e_v\in\mathbb F_2$ for the local permutation at $v$, with one denoting the swap. Impose the condition
@@ -298,20 +649,74 @@ At depth three the kernel of restriction to depth two consists of the independen
 \]
 In contrast, any element with a root swap acts in a cycle of length $2^n$ at level $n$. Indeed, given a single cycle on one level, its return permutation on the children is the sum of the labels on that level. This sum stays one by \eqref{eq:binary}. The growth of orders in the tree action and the bounded exponent of the abelianizations thus coexist in the same example.
 
-\section{Formal verification of the exponent bound}
+\subsection{A nonabelian calculation for the binary pattern}
 
-The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/tree/main/lean}{Lean development} proves the structural assertion of Theorem~\ref{th:main}. Here are the two forms of the result, in the namespace \texttt{PatternCharacters.RegularTree}. Set $D=m+1$. The theorem \texttt{radi} uses a pattern subgroup in the quotient of the full tree group by the stabilizer through depth $D$. It asserts finite order for every element in the topological abelianization at depth $m$. The theorems \texttt{pattern\_exponent} and \texttt{pattern\_open} take the patterns directly as a permutation subgroup on the set of words of length at most $D$. They give a common positive exponent for the prescribed stabilizer and, separately, for each open subgroup. If the permitted permutations include ones that do not preserve the tree, those permutations never occur in a section. The case $m=0$ is included.
+The same group gives a small test of Theorem~\ref{th:count}. Choose the representative $t$ of the nonidentity root action with sections $(1,t)$ and a swap at the root. Put $d=t^2=(t,t)$, so $d^2=(d,d)$ and $d$ represents the generator of $K/\St(2)$. Consider lifting the root action to either of the two groups
+\[
+ E=\langle x,y\mid x^8=1,\;yxy^{-1}=x^{-1},\;y^2=x^\epsilon\rangle,
+ \qquad \epsilon=0,4 ,
+\]
+with quotient sending $x$ to the swap and $y$ to the identity. The kernels $\langle x^2,y\rangle$ are dihedral and quaternion of order eight, respectively.
+
+For a map $f:K\to H$ with $f(d)=u$, write $f_0,f_1$ for its child maps. Their images must commute, $f_0(d)f_1(d)=u^2$, and both satisfy the conjugation condition for $t$ with automorphism $\operatorname{Ad}(u)$. If $f$ itself is required to intertwine $t$ with $\operatorname{Ad}(b)$, then $b$ centralizes $u$, $f_1=\operatorname{Ad}(b)f_0$, and $\operatorname{Ad}(b^2)$ agrees with $\operatorname{Ad}(u)$ on the image of $f_0$. These equations suffice by \eqref{eq:comm}--\eqref{eq:mult}. A lift of the root action is obtained by taking $b$ outside $H$ and requiring $u=b^2$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Target $\backslash$ depth & 1 & 2 & 3 & 4 & 12\\
+\midrule
+Dihedral of order $16$ & 4 & 4 & 8 & 16 & 4096\\
+Generalized quaternion of order $16$ & 0 & 4 & 8 & 16 & 4096\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table counts all lifts through each depth. The first four columns were also obtained independently by enumerating maps on generators of the finite permutation groups and checking every edge of their Cayley graphs. The last column uses the recurrence alone. With one required conjugation or none, the record supports are stationary from levels five and four, respectively. No proper lift occurs at those levels and none appears later. For the quaternion target the four lifts at depth two illustrate the difference between a split extension at the initial level and one that splits after inflation.
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:dihedral}
+More generally, let $A$ be a finite abelian $2$-group, written multiplicatively. Suppose $\sigma:A\to C_2$ is onto and every element outside its kernel has order at least eight. Take an extension $E=A\sqcup Ay$ in which $y$ acts by inversion and $y^2=z\in A[2]$. Extend $\sigma$ to $E$ by sending $y$ to zero. For $n\ge2$ the number of lifts of the root action from $G_n$ to $E$ is
+\[
+ \frac{|A|}{2}\,|A[2]|^{\,n-2}.
+\]
+Every such lift has abelian image. For $n=1$ there are $|A|/2$ lifts if $z=1$ and none otherwise.
+\end{proposition}
+
+\begin{proof}
+Let $b$ be the image of $t$ and $U$ the image of the first copy of $K$. The second image is $bUb^{-1}$ and centralizes $U$. If $cy\in U$ then $\sigma(c)=0$. For $b=a$ or $ay$ with $\sigma(a)=1$, the conjugate of $cy$ is $a^2cy$ or $a^2c^{-1}y$, respectively. Two elements $cy$ and $c'y$ commute precisely when $(c'/c)^2=1$. This would force $a^4=1$ or $(ac^{-1})^4=1$, both excluded. Thus $U\le A$.
+
+If $b\in A$ the whole image lies in $A$, contradicting the exponent bound four for $G_n^\ab$. Hence $b=ay$ and $b^2=z$ is central. The first child map is therefore invariant under conjugation by $t$. Since it has abelian image it also kills $[K,K]$, so it kills $[G,K]=[G,G]$. The equality follows because $G/K$ is cyclic. The image of $K$ in every finite $G_j^\ab$ has exponent at most two. Indeed for $j\ge2$ the map onto $G_2=C_4$ sends $t$ to a generator and all elements of order at most two to even residues. The displayed decomposition of $G_j^\ab$ then puts the kernel of the root action exactly at its $2$-torsion. Consequently $U\le A[2]$, which is central, and the full image is abelian.
+
+For $n\ge2$ use $t$ as generator of the $C_4$ summand, with a complement $C_2^{n-2}$ in the kernel of the root action. There are $|A|/2$ choices $ay$ for $b$. All have fourth power one. An element $cy$ in the kernel cannot commute with $b$, as this would give $(ac^{-1})^2=1$. Thus the remaining generators can be sent independently to exactly the elements of $A[2]$. For $n=1$ the value $b$ must also square to one.
+\end{proof}
+
+The order threshold matters. For the dihedral group of order eight take $x$ of order four, $y^2=1$ and $b=xy$. The group $K_3=C_4\times C_2$ has a character to $C_2$ killing $d$ and invariant under $t$. Indeed write a pair of equal parity as $(i,j)\in C_4^2$ and take $(i-j)/2$ modulo two. Conjugation by $t$ interchanges the two entries. Use this character for $f_0$ with image $\langle y\rangle$, and take $f_1=\operatorname{Ad}(b)f_0$. The child images $\langle y\rangle$ and $\langle x^2y\rangle$ commute, both values on $d$ are trivial, and $b^2=1$. The equations above give a surjection from $G_4$ lifting the root action. Direct enumeration gives sixteen such surjections out of thirty-two lifts at this depth.
+
+\section{Scope of verification}
+
+The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/tree/v3.0/lean}{Lean development} proves the structural assertion of Theorem~\ref{th:main}. Here are the two forms of the result, in the namespace \texttt{PatternCharacters.RegularTree}. Set $D=m+1$. The theorem \texttt{radi} uses a pattern subgroup in the quotient of the full tree group by the stabilizer through depth $D$. It asserts finite order for every element in the topological abelianization at depth $m$. The theorems \texttt{pattern\_exponent} and \texttt{pattern\_open} take the patterns directly as a permutation subgroup on the set of words of length at most $D$. They give a common positive exponent for the prescribed stabilizer and, separately, for each open subgroup. If the permitted permutations include ones that do not preserve the tree, those permutations never occur in a section. The case $m=0$ is included.
 
 To see why the finite table argument works without a cohomology library, let $F=B/K$ and $q=|F|$. With $c=\partial f$ as in Section~\ref{sec:ob}, choose $u$ with $qu(a)=\sum_{e\in F}c(a,e)$. The formal proof records the whole table $c-\partial u$ with entries killed by $q$. If the tables for two characters agree, the difference of the adjusted functions $f-u$ is additive. On $K$ the constant terms from the choice of coset representatives cancel, since the difference vanishes at the identity. Thus equality of tables suffices for the subtraction in Proposition~\ref{prop:generate}. This argument needs no choice of canonical cohomology representatives.
 
-The proof constructs the tree group on finite words, checks the section identities, realizes the single-branch copies and equips the group with its level topology. Character separation in Mathlib and passage to the topological closure of the commutator subgroup finish the argument. The proof of the stopping test, the exact exponent algorithm, the elementary divisor formulas and the application of Radi's Theorem~1 are in the text. The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/blob/main/verify.py}{separate finite computation} tests the binary examples.
+The proof constructs the tree group on finite words, checks the section identities, realizes the single-branch copies and equips the group with its level topology. Character separation in Mathlib and passage to the topological closure of the commutator subgroup finish the argument. The proof of the stopping test, the exact exponent algorithm, the elementary divisor formulas and the application of Radi's Theorem~1 are in the text. The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/blob/v3.0/verify.py}{separate finite computation} tests the binary examples.
 
+The declaration \texttt{PatternLift.pattern\_necessary} starts with an infinite pattern group in this tree model and the hypothesis of smallness. It proves that the stabilizer has finite topological abelianization and that at some positive depth every vertex is moved by some member of the stabilizer. For this last assertion it constructs the kernels of the section maps at fixed vertices, bounds their indices and separates the kernels at distinct depths by local copies. This avoids any choice of an infinite ray. The prefix code calculations check the separation of distinct sites and the color choice under the local recoloring hypothesis.
+
+The new Lean development proves a uniform replacement theorem for an abstract cut with the data used in Section~\ref{sec:bound}. The declaration \texttt{PatternLift.uniform\_cut} produces one depth simultaneously for all finite sets of sites, top quotients and targets with a given kernel. It preserves the composite to the base, the total image, the chosen coset representative values and each branch image. Its hypotheses include the coordinate decomposition, marked defects and the control of the conjugation action. The declaration \texttt{PatternLift.transversal} builds the required finite signature data for conjugation by words in a transversal. The proof uses the full relations of pairs of images to preserve all loop equations at once. This proves existence of a common depth. The conversion of a tree cut into these data and the polynomial algorithm computing a bound are given in the text.
+
+For a nondecreasing orbit of a nonnegative integral polynomial map, \texttt{uniform\_support} proves the support bound by the number of coordinates for any nonnegative output polynomial. The declarations \texttt{profile\_repeat}, \texttt{profile\_step} and \texttt{count\_test} verify the finite test for a bounded coordinate and the final count from a repeated profile. The profile records the positive and strictly increasing coordinates. The construction of the polynomials, sufficiency in the generation criterion and the cyclic decomposition with its metric refinement are proved in the manuscript. The \href{https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/blob/v3.0/kernel_counts.py}{kernel computation} checks the lifts to both order-sixteen groups and the threshold example of order eight.
+
+\Needspace{11\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie proposed seeking solutions to explicit open problems and asked for full proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript and carried out the finite checks. For this revision Astra developed and checked the Lean proofs, including the concrete tree action, the transfer argument and the passage to the topological abelianization.
+Zirun Nie proposed seeking solutions to explicit open problems and requested full proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript, performed the computations and built the Lean proofs. For this revision Astra developed the generation criterion, the uniform lifting and counting arguments, the filtered cyclic decomposition and the additional formal checks.
 
 \begin{thebibliography}{9}
-\bibitem{bs} I. Bondarenko and I. Samoilovych, On finite generation of self-similar groups of finite type, \href{https://arxiv.org/abs/1409.0125}{arXiv:1409.0125}, Theorem 3.
+\raggedright
+\bibitem{bond} I. V. Bondarenko, Finite generation of iterated wreath products, \href{https://arxiv.org/abs/1002.0320}{arXiv:1002.0320}, Corollary 3.
+\bibitem{bs} I. V. Bondarenko and I. O. Samoilovych, On finite generation of self-similar groups of finite type, \href{https://arxiv.org/abs/1409.0125}{arXiv:1409.0125}, Theorem 3 and Remarks 1--2.
 \bibitem{hs} G. Hochschild and J.-P. Serre, Cohomology of group extensions, \emph{Trans. Amer. Math. Soc.} 74 (1953), 110--134.
+\bibitem{kie} J. Kiehlmann, The classifications of countably based profinite abelian groups, \href{https://arxiv.org/abs/1101.3005}{arXiv:1101.3005}, Section 1.
+\bibitem{ns} N. Nikolov and D. Segal, On finitely generated profinite groups, I: Strong completeness and uniform bounds, \href{https://annals.math.princeton.edu/2007/165-1/p05}{\emph{Ann. of Math.} 165 (2007), 171--238}, Theorem 1.1.
 \bibitem{radi} S. Radi, Groups of finite type: classification and structural properties, \href{https://arxiv.org/abs/2509.03927}{arXiv:2509.03927}, 2025. See Theorem 1 and Conjecture 2 on pp.~3--4, Corollary 2.15 on p.~11 and Proposition 5.17 on p.~26.
 \end{thebibliography}
 \end{document}

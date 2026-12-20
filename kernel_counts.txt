@@ -1,0 +1,16 @@
+D16 level 1 records 17 lifts 4 proper 0 exact image counts agree
+D16 level 2 records 54 lifts 4 proper 0 exact image counts agree
+D16 level 3 records 123 lifts 8 proper 0 exact image counts agree
+D16 level 4 records 149 lifts 16 proper 0 exact image counts agree
+D16 record support stable from level 5
+D16 level 12 by recursion 4096 proper 0
+Q16 level 1 records 17 lifts 0 proper 0 exact image counts agree
+Q16 level 2 records 34 lifts 4 proper 0 exact image counts agree
+Q16 level 3 records 57 lifts 8 proper 0 exact image counts agree
+Q16 level 4 records 57 lifts 16 proper 0 exact image counts agree
+Q16 record support stable from level 4
+Q16 level 12 by recursion 4096 proper 0
+D8 level 1 lifts 2 proper 0
+D8 level 2 lifts 4 proper 0
+D8 level 3 lifts 8 proper 0
+D8 level 4 lifts 32 proper 16
