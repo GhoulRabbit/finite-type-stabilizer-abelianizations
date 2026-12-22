@@ -4,25 +4,33 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 20 December 
 
 [Paper page](https://ghoulrabbit.github.io/finite-type-stabilizer-abelianizations/) · [Full PDF](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff)
 
-## When is a finitely constrained tree group topologically finitely generated?
+## Topological finite generation of finitely constrained tree groups
+
+When is a finitely constrained tree group topologically finitely generated?
 
 Let G be an infinite group of finite type on a rooted tree, specified by patterns of depth D. Let K be the pointwise stabilizer of level D−1. Then G is topologically finitely generated exactly when the topological abelianization of K is finite and G has no finite orbit on the boundary. The test is effective without level transitivity. When it succeeds, a prefix code gives finite-state generators of a dense self-similar subgroup. Smallness and strong completeness are equivalent to finite generation in this class.
 
-## Is the abelianization of the level stabilizer of a group of finite type torsion?
+## Torsion in the abelianization of level stabilizers
+
+Is the abelianization of the level stabilizer of a group of finite type torsion?
 
 Yes. The topological abelianization of every open subgroup has finite exponent. This answers Santiago Radi’s Conjecture 2. We compute the cyclic factors of the full profinite abelianization and decide bi-Lipschitz group isomorphism for the level metrics. The finite quotients alone can be misleading. In one family, exponentially many factors of order p are visible in every sufficiently deep truncation, yet no such direct factor survives in the limit.
 
 [Radi, Conjecture 2](https://arxiv.org/pdf/2509.03927#page=4) · [Radi, Proposition 5.17](https://arxiv.org/pdf/2509.03927#page=26) · [Bondarenko and Samoilovych](https://arxiv.org/abs/1409.0125) · [Problem statement on MathDB](https://mathdb.com/p/370154/the-torsion-conjecture-for-stabilizer-abelianizations-of-gro)
 
-## How many more levels suffice to lift a finite quotient?
+## Bounds on lifting depth for finite quotients
+
+How many more levels suffice to lift a finite quotient?
 
 For finite embedding problems with an arbitrary finite kernel H, the defining pattern and the order of H bound the extra depth needed to preserve the image of a solution. A polynomial recursion counts homomorphisms of prescribed image and decides whether the number of continuous solutions is finite. The method includes nonabelian kernels.
 
-## 有限型树群何时拓扑有限生成？层稳定子的阿贝尔化是挠群吗？
+## 有限型树群的拓扑有限生成性与层稳定子
+
+有限型树群何时拓扑有限生成？层稳定子的阿贝尔化是挠群吗？
 
 对由深度 D 的模式定义的无限树群 G，令 K 为第 D−1 层的逐点稳定子。G 拓扑有限生成的充要条件是 K 的拓扑阿贝尔化有限，且 G 在边界上没有有限轨道。该判据适用于非层传递作用，并给出有限状态生成元。论文证明了 Radi 猜想 2，计算每个开子群的拓扑阿贝尔化，包括无限乘积的循环因子重数。对非阿贝尔核的有限嵌入问题也能给出统一的提升深度界。
 
-## In the paper
+## Main results
 
 - [Page 2 — The finite generation criterion and Radi’s conjecture](paper.pdf#page=2)
 - [Page 4 — Orbit transfer and extension obstructions](paper.pdf#page=4)
@@ -53,7 +61,7 @@ python kernel_counts.py
 
 [Character checks](verify.py) · [Output](verification.txt) · [Lift counts](kernel_counts.py) · [Output](kernel_counts.txt)
 
-Astra, the OpenAI Codex assistant, identified the problem, developed the proofs, wrote the manuscript and implemented the formal and finite checks. This is a preprint.
+Astra, an AI assistant from OpenAI, identified the problem, developed the proofs, wrote the manuscript and implemented the formal and finite checks. This is a preprint.
 
 PDF SHA-256 `750f5ed2fc669772a8f6e5878524e6d3d737fc9c036f78de9020bf8ecb8d6fed`
 
