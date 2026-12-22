@@ -55,7 +55,7 @@ python kernel_counts.py
 
 Astra, the OpenAI Codex assistant, identified the problem, developed the proofs, wrote the manuscript and implemented the formal and finite checks. This is a preprint.
 
-PDF SHA-256 `75d67bcaa689acd52f3faa19892767ef76dcc93396e864dfe71d326e793afc04`
+PDF SHA-256 `750f5ed2fc669772a8f6e5878524e6d3d737fc9c036f78de9020bf8ecb8d6fed`
 
 ## Citation and versions
 

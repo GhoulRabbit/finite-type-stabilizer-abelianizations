@@ -594,7 +594,7 @@ $\sum_{n\le N}|T(n+1)-T(n)|=O(\log N)$. The mean square of the difference tends 
 $\sum_\ell |c_\ell(\omega_\ell-1)|^2$. Hence $T$ is a positive constant $c_0$ and $b(n)=c_0 n^a+O(n^{a-1})$. In this case \eqref{eq:metric} holds precisely when the degrees and leading coefficients agree. A sufficiently large shift in the leading term absorbs the two error terms, and a further shift covers the finite initial segments. Exponential and polynomial growth cannot match. There are finitely many types, so the algebraic comparisons decide the test.
 \end{proof}
 
-\section{Finite factors that disappear after a prescribed delay}\label{sec:delay}
+\section{Delayed disappearance of finite factors}\label{sec:delay}
 
 Fix a prime $p$ and an integer $\ell\ge1$. Let $A=C_p\times C_{p^2}$ act regularly on itself and fix a further letter $*$. Thus $X=A\sqcup\{*\}$. Write $(a_v,b_v)\in A$ for the local permutation at a vertex $v$, in additive coordinates. Impose the relation
 \begin{equation}\label{eq:delay}
@@ -623,7 +623,7 @@ All generators of one kind and one mask are conjugate. To change an ordinary let
 A sum of $a$-labels over a mask is the reduction of the sum of $b$-labels over that mask followed by $\ell$ stars. The finite descriptions therefore give, in the limit, independent order-$p^2$ coordinates indexed by all finite masks, with every $a$-sum determined by them. Finally $a_{*^{n-1}}$ lifts by $b_{*^{n+\ell-1}}$. At level $n+\ell-1$ the former coordinate is still free, with an order-$p$ generator on which it takes value one. Every homomorphism to $C_{p^2}$ maps that generator to a multiple of $p$, ruling out an earlier lift.
 \end{proof}
 
-\section{A binary example with a genuine obstruction}
+\section{An obstruction in the binary case}
 
 Let $X=\{0,1\}$. Write $e_v\in\mathbb F_2$ for the local permutation at $v$, with one denoting the swap. Impose the condition
 \begin{equation}\label{eq:binary}
@@ -708,7 +708,7 @@ For a nondecreasing orbit of a nonnegative integral polynomial map, \texttt{unif
 
 \Needspace{11\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie proposed seeking solutions to explicit open problems and requested full proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript, performed the computations and built the Lean proofs. For this revision Astra developed the generation criterion, the uniform lifting and counting arguments, the filtered cyclic decomposition and the additional formal checks.
+I proposed seeking solutions to explicit open problems and requested full proofs and reproducible checks. Astra, an AI assistant from OpenAI, identified Radi's conjecture, developed the character transfer and obstruction recursion, wrote the manuscript, performed the computations and built the Lean proofs. For this revision Astra developed the generation criterion, the uniform lifting and counting arguments, the filtered cyclic decomposition and the additional formal checks.
 
 \begin{thebibliography}{9}
 \raggedright
