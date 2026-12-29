@@ -18,7 +18,7 @@ theorem pin_comm {i j : V} (ne : i ≠ j) (k l : K) :
 
 theorem compare_coordinates [Finite V] (f g : (V → K) →* E) (x y : V → K)
     (h : ∀ i, f (pin i (x i)) = g (pin i (y i))) : f x = g y := by
-  letI := Fintype.ofFinite V
+  let := Fintype.ofFinite V
   let cut (s : Finset V) (z : V → K) (i : V) := if i ∈ s then z i else 1
   have step (i : V) (s : Finset V) (hs : i ∉ s) (z : V → K) :
       cut (insert i s) z = pin i (z i) * cut s z := by
@@ -39,7 +39,7 @@ theorem compare_coordinates [Finite V] (f g : (V → K) →* E) (x y : V → K)
 theorem assemble [Finite V] (f : V → K →* E)
     (comm : ∀ i j, i ≠ j → ∀ k l, f i k * f j l = f j l * f i k) :
     ∃ p : (V → K) →* E, ∀ i k, p (pin i k) = f i k := by
-  letI := Fintype.ofFinite V
+  let := Fintype.ofFinite V
   have aux (s : Finset V) : ∃ p : (V → K) →* E,
       ∀ i k, p (pin i k) = if i ∈ s then f i k else 1 := by
     induction s using Finset.induction_on with
@@ -52,12 +52,11 @@ theorem assemble [Finite V] (f : V → K →* E)
           intro j
           change f i b * p (pin j (x j)) * (f i b)⁻¹ = _
           by_cases hj : j ∈ s
-          · rw [hp,if_pos hj,comm i j (by rintro rfl; contradiction),mul_inv_cancel_right]
-          · rw [hp,if_neg hj]; simp
+          · rw [hp,ite_eq_left hj,comm i j (by rintro rfl; contradiction),mul_inv_cancel_right]
+          · rw [hp,ite_eq_right hj]; simp
         exact mul_inv_eq_iff_eq_mul.mp (compare_coordinates q p x x hq)
       refine ⟨MonoidHom.mk' (fun z => f i (z i) * p z) ?_,?_⟩
       · intro x y
-        dsimp only
         rw [Pi.mul_apply,map_mul,map_mul,mul_assoc,← mul_assoc (f i (y i)),
           commute, mul_assoc,mul_assoc]
       · intro j k

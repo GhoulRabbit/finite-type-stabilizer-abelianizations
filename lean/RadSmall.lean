@@ -40,7 +40,7 @@ theorem active_layer [Finite X] [Infinite (permitted P)] (m : ℕ) :
       exact (show (a⁻¹*b).val ∈ level X (m+w.length) from
         stable_layers h w.length k) w (Nat.le_add_left _ _)
     exact (inv_mul_eq_one.mp e)
-  letI : Finite (Trunc X m) := finite_level_words _
+  let : Finite (Trunc X m) := finite_level_words _
   exact (Finite.of_injective f inj).false
 
 def Small (P : Subgroup (Aut X)) : Prop :=
@@ -64,7 +64,7 @@ theorem moved_block [Finite X] [Infinite (permitted P)]
   choose v len fixed using fun n : ℕ => no (n+1) (Nat.zero_lt_succ n)
   let N := Nat.card (Equiv.Perm (Trunc X (m+1))) * (fixThrough P m).index
   let S := {H : Subgroup (permitted P) | IsOpen (H : Set (permitted P)) ∧ H.index ≤ N}
-  letI : Fintype S := (bounded_open small N).fintype
+  let : Fintype S := (bounded_open small N).fintype
   have hv (n : ℕ) : Fixed P m (v n) := fixed n
   let u : ℕ → S := fun n => ⟨localKernel (hv n), local_open (hv n), local_index (hv n)⟩
   have inj : Function.Injective u := by

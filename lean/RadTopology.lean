@@ -22,7 +22,7 @@ theorem small_ball (a : permitted P) {m n : ℕ} (hm : m ≤ n) :
   fun _ hb => level_le hm hb
 
 /-- The level topology, with cosets of pointwise stabilizers as a basis. -/
-def levelTopology (P : Subgroup (Aut X)) : TopologicalSpace (permitted P) where
+@[instance_reducible] def levelTopology (P : Subgroup (Aut X)) : TopologicalSpace (permitted P) where
   IsOpen s := ∀ a ∈ s, ∃ n, ball n a ⊆ s
   isOpen_univ := fun _ _ => ⟨0,Set.subset_univ _⟩
   isOpen_inter := by
@@ -80,8 +80,8 @@ theorem contMul (P : Subgroup (Aut X)) : ContinuousMul (permitted P) := by
   exact (fixThrough P n).mul_mem hd h
 
 theorem topGroup (P : Subgroup (Aut X)) : IsTopologicalGroup (permitted P) := by
-  letI := contMul P
-  letI := contInv P
+  let := contMul P
+  let := contInv P
   constructor
 
 attribute [local instance] topGroup

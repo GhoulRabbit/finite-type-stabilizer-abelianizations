@@ -27,11 +27,11 @@ theorem localized (hm : level X (m+1) ≤ P) (a : fixThrough P m) (v : List X) :
       change sectionAt (box x k.val.val) y ∈ _
       rw [box_sec]
       by_cases eq : y = x
-      · simpa only [inside,if_pos eq] using (show k.val.val ∈ level X (m+v.length) from lk)
-      · simpa only [inside,if_neg eq] using (level X (m+v.length)).one_mem
+      · simpa only [inside,ite_eq_left eq] using (show k.val.val ∈ level X (m+v.length) from lk)
+      · simpa only [inside,ite_eq_right eq] using (level X (m+v.length)).one_mem
     refine ⟨⟨b,level_le (by omega : m ≤ m+v.length+1) high⟩,?_,?_⟩
     · change readSection (sectionAt (box x k.val.val) x) v = _
-      simpa only [box_sec,inside,if_pos rfl] using hk
+      simpa only [box_sec,inside,ite_eq_left rfl] using! hk
     · rw [List.length_cons,← Nat.add_assoc]
       exact high
 
@@ -81,7 +81,7 @@ theorem local_open {v : List X} (h : Fixed P m v) :
 theorem local_index [Finite X] {v : List X} (h : Fixed P m v) :
     (localKernel h).index ≤
       Nat.card (Equiv.Perm (Trunc X (m+1))) * (fixThrough P m).index := by
-  letI : Finite (Trunc X (m+1)) := finite_level_words _
+  let : Finite (Trunc X (m+1)) := finite_level_words _
   rw [localKernel,Subgroup.index_map_subtype,Subgroup.index_ker]
   exact Nat.mul_le_mul_right _ (Nat.card_le_card_of_injective _ (Subtype.val_injective))
 

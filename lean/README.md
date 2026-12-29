@@ -21,16 +21,35 @@ The new files use the namespace `PatternLift`.
 * [RadRecords.lean](RadRecords.lean) gives finite signatures including the joint images of pairs. [RadWords.lean](RadWords.lean) constructs the frame for a finite transversal. [RadSimultaneous.lean](RadSimultaneous.lean) transports a single bounded record per orbit, respecting all edge equations. [RadAssembly.lean](RadAssembly.lean), [RadCut.lean](RadCut.lean) and [RadConjugate.lean](RadConjugate.lean) give the product and extension homomorphisms and verify the ranges. [RadUniform.lean](RadUniform.lean) proves `uniform_cut` simultaneously for all cuts of a fixed frame and filtration and all targets containing the given kernel. The hypotheses supply the group decomposition, marked defects, conjugations and an existing solution killing some level in each branch. This argument gives existence of the bound. The tree realization and the explicit bound via positive records are in Section 8 of the paper.
 * [RadPolynomials.lean](RadPolynomials.lean) treats arbitrary nondecreasing orbits of polynomials written as sums of monomials, with repetitions. The declaration `uniform_support` gives a common time bounded by the number of coordinates for any positive output. [RadGrowth.lean](RadGrowth.lean) bounds the time to repeat the pair of supports and strict-increase sets and proves that this pair evolves deterministically. [RadDecide.lean](RadDecide.lean) gives `count_test`. If two profiles at a and b coincide, a coordinate is bounded exactly when its values at a and b agree, in which case its final value has already been reached at a. The derivation of the particular polynomials, their application to embedding problems and the product and metric classification are in the paper.
 
-## Reproduction
+## Lean 4.37.1
 
-The toolchain is Lean 4.19.0. The Lake configuration pins mathlib to the commit for v4.19.0. From this directory, with Lean installed through elan and Python 3.10 or later, run
+28 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 8 declarations now depend on `Classical.choice`.
+
+* `PatternCharacters.RegularTree.act_inv`
+* `PatternCharacters.RegularTree.act_mul`
+* `PatternCharacters.RegularTree.act_nil`
+* `PatternCharacters.RegularTree.act_one`
+* `PatternCharacters.RegularTree.ker_restriction`
+* `PatternCharacters.RegularTree.length_preserved`
+* `PatternLift.profile_mem`
+* `PatternLift.support_mem`
+
+The following declaration no longer depends on `Classical.choice` and `Quot.sound`.
+
+* `PatternLift.mon_grow`
+
+142 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake build
-lake env python verify.py
+python verify-4.37.1.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 151 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
-
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/tree/0a04512e270cb09235c6ead92b0ca5f11a6b7c58).

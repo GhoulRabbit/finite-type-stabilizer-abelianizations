@@ -65,7 +65,7 @@ theorem glue (old : B →* E) (q : (V → K) →* E)
     simp only [mul_assoc]
   let p := MonoidHom.mk' f mul
   have hrep (a : F) : p (T.sectionRep a) = old (T.sectionRep a) := by
-    simpa only [map_one,one_mul] using eval a 1
+    simpa only [map_one,one_mul] using! eval a 1
   refine ⟨p,hrep,fun z => mul_right_cancel (b := old (T.sectionRep 1)) ?_⟩
   calc
     p (T.box z) * old (T.sectionRep 1) = p (T.box z * T.sectionRep 1) := by

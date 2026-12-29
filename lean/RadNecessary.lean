@@ -17,7 +17,7 @@ theorem small_derived [Finite X] (hm : level X (m+1) ≤ P) (s : Small P) :
   apply in_closed_derived
   intro n
   let K := fixThrough P m
-  let p : K →* Abelianization K := Abelianization.of
+  let p : K →* Group.Abelianization K := Group.Abelianization.of
   let M := (fixThrough P n).subgroupOf K
   let R := M.map p
   let q := (QuotientGroup.mk' R).comp p
@@ -29,7 +29,6 @@ theorem small_derived [Finite X] (hm : level X (m+1) ≤ P) (s : Small P) :
     let χ : K →* Circle := MonoidHom.mk' (fun a => Multiplicative.ofAdd
       (c (Additive.ofMul (q a)))) (by
         intro a b
-        dsimp only
         rw [map_mul]
         exact congrArg Multiplicative.ofAdd (map_add c (Additive.ofMul (q a)) (Additive.ofMul (q b))))
     have lev : FiniteLevel χ := by
@@ -42,7 +41,7 @@ theorem small_derived [Finite X] (hm : level X (m+1) ≤ P) (s : Small P) :
   have eq : q g = 1 := congrArg Additive.toMul hzero
   obtain ⟨v,hv,ev⟩ := (QuotientGroup.eq_one_iff (N := R) (p g)).mp eq
   refine ⟨g*v⁻¹,?_,?_⟩
-  · rw [← Abelianization.ker_of,MonoidHom.mem_ker]
+  · rw [← Group.Abelianization.ker_of,MonoidHom.mem_ker]
     change p (g*v⁻¹) = 1
     rw [map_mul,map_inv,ev,mul_inv_cancel]
   · rw [show (g*v⁻¹)⁻¹*g = v by group]
@@ -51,10 +50,10 @@ theorem small_derived [Finite X] (hm : level X (m+1) ≤ P) (s : Small P) :
 theorem small_finite_ab [Finite X] (hm : level X (m+1) ≤ P) (s : Small P) :
     Finite (TopologicalAbelianization (fixThrough P m)) := by
   obtain ⟨L,le⟩ := small_derived hm s
-  letI : (fixThrough P L).FiniteIndex := fix_index P L
-  letI : ((fixThrough P L).subgroupOf (fixThrough P m)).FiniteIndex :=
+  let : (fixThrough P L).FiniteIndex := fix_index P L
+  let : ((fixThrough P L).subgroupOf (fixThrough P m)).FiniteIndex :=
     Subgroup.instFiniteIndex_subgroupOf _ _
-  letI : (commutator (fixThrough P m)).topologicalClosure.FiniteIndex :=
+  let : (commutator (fixThrough P m)).topologicalClosure.FiniteIndex :=
     Subgroup.finiteIndex_of_le le
   exact Subgroup.finite_quotient_of_finiteIndex
 

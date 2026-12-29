@@ -13,7 +13,7 @@ theorem common_floor (s : Small P) (N : ℕ) :
       H.index ≤ N → fixThrough P L ≤ H := by
   classical
   let S := {H : Subgroup (permitted P) | IsOpen (H : Set (permitted P)) ∧ H.index ≤ N}
-  letI : Fintype S := (bounded_open s N).fintype
+  let : Fintype S := (bounded_open s N).fintype
   choose j hj using (fun i : S => open_level i.val i.property.1)
   obtain ⟨L,le⟩ := (Set.finite_range j).bddAbove
   refine ⟨L,?_⟩
@@ -35,7 +35,7 @@ abbrev Circle := Multiplicative Torus
 theorem char_bound {E : ℕ} (he : 0 < E) {K : Type} [Group K] (χ : K →* Circle)
     (bound : ∀ a, (χ a)^E = 1) :
     χ.ker.index ≤ Nat.card {a : Torus // E • a = 0} := by
-  letI : Fintype {a : Torus // E • a = 0} := (finite_killed E he).fintype
+  let : Fintype {a : Torus // E • a = 0} := (finite_killed E he).fintype
   rw [Subgroup.index_ker]
   let f : χ.range → {a : Torus // E • a = 0} := fun a => ⟨a.val.toAdd,by
     obtain ⟨x,hx⟩ := a.property
@@ -58,7 +58,7 @@ theorem character_floor [Finite X] (hm : level X (m+1) ≤ P) (s : Small P) :
   have kill (x : fixThrough P m) : (χ x)^E = 1 := by
     obtain ⟨d,hd,e⟩ := bound (fixThrough P m) le_rfl x n
     have kd : χ d = 1 := by
-      have q : commutator (fixThrough P m) ≤ χ.ker := Abelianization.commutator_subset_ker χ
+      have q : commutator (fixThrough P m) ≤ χ.ker := Group.Abelianization.commutator_le_ker χ
       exact q hd
     have v := hn _ e
     rw [map_mul,map_inv,kd,inv_one,one_mul,map_pow] at v

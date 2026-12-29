@@ -26,7 +26,7 @@ theorem related_trans (W : Frame K I J) {f g p : K →* H} :
     rw [e,h,MulAut.mul_apply,MulAut.mul_apply]⟩
 
 def twist (f : K →* H) (a : MulAut K) (b : MulAut H) : K →* H :=
-  MonoidHom.mk' (fun k => b (f (a k))) (by intro x y; dsimp only; rw [map_mul,map_mul,map_mul])
+  MonoidHom.mk' (fun k => b (f (a k))) (by intro x y; rw [map_mul,map_mul,map_mul])
 
 theorem choose_orbit (W : Frame K I J) (f : V → K →* H) :
     ∃ rep : V → V, (∀ i, Related W (f (rep i)) (f i)) ∧

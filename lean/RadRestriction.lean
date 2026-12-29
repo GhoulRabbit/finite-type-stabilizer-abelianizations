@@ -3,6 +3,13 @@ noncomputable section
 open scoped BigOperators
 namespace PatternCharacters
 
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
+private theorem perm_inv_act {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
+
 namespace RegularTree
 
 variable {X : Type}
@@ -25,8 +32,8 @@ abbrev Trunc (X : Type) (D : ℕ) := {v : List X // v.length ≤ D}
 def cut (D : ℕ) (a : Aut X) : Equiv.Perm (Trunc X D) where
   toFun v := ⟨act a v, (length_preserved a v).le.trans v.property⟩
   invFun v := ⟨act a⁻¹ v, (length_preserved a⁻¹ v).le.trans v.property⟩
-  left_inv v := Subtype.ext (Equiv.Perm.inv_apply_self (act a) v.val)
-  right_inv v := Subtype.ext (Equiv.Perm.apply_inv_self (act a) v.val)
+  left_inv v := Subtype.ext (perm_inv_act (act a) v.val)
+  right_inv v := Subtype.ext (perm_act_inv (act a) v.val)
 
 def restrictTo (D : ℕ) : Aut X →* Equiv.Perm (Trunc X D) :=
   MonoidHom.mk' (cut D) fun _ _ => Equiv.Perm.ext fun _ => rfl

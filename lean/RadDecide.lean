@@ -35,7 +35,7 @@ theorem count_test (inc : ∀ n i, v n i ≤ v (n+1) i)
     rw [← profile_mem,← profile_mem,period]
   have stop (e : v a i = v b i) (n : ℕ) (hn : a ≤ n) : v n i = v a i := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       by_cases low : n ≤ b
       · exact le_antisymm ((mono low).trans e.ge) (mono hn)
       · let t := n-b-1

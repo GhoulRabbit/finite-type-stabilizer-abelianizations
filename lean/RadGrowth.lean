@@ -63,7 +63,7 @@ theorem profile_repeat :
     rw [Fintype.card_fin] at e
     exact (Nat.not_succ_le_self M) e
   rw [Function.Injective] at h
-  push_neg at h
+  push Not at h
   obtain ⟨i,j,s,t⟩ := h
   rcases lt_or_gt_of_ne t with g | g
   · exact ⟨i.val,j.val,g,Nat.le_of_lt_succ j.isLt,s⟩

@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 20 December 
 
 [Paper page](https://ghoulrabbit.github.io/finite-type-stabilizer-abelianizations/) · [Full PDF](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/finite-type-stabilizer-abelianizations/tree/0a04512e270cb09235c6ead92b0ca5f11a6b7c58). The manuscript remains at version 3.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Topological finite generation of finitely constrained tree groups
 
 When is a finitely constrained tree group topologically finitely generated?
@@ -46,9 +48,9 @@ For finite embedding problems with an arbitrary finite kernel H, the defining pa
 
 ## Proofs and reproduction
 
-Lean 4.19.0 checks the finite-exponent result for all open subgroups directly on the word tree. Under smallness it proves finiteness of the stabilizer abelianization and existence of a depth with no fixed vertex for an infinite pattern group. It also verifies the uniform replacement argument for abstract cuts, the support and counting tests for nonnegative polynomial recursions, and the combinatorics of the prefix code. The construction of the generators and of the polynomial system, the effective exponent algorithm and the classification of the profinite product are proved in the text. The audit lists 151 statements in 28 modules.
+Lean 4.37.1 checks the finite-exponent result for all open subgroups directly on the word tree. Under smallness it proves finiteness of the stabilizer abelianization and existence of a depth with no fixed vertex for an infinite pattern group. It also verifies the uniform replacement argument for abstract cuts, the support and counting tests for nonnegative polynomial recursions, and the combinatorics of the prefix code. The construction of the generators and of the polynomial system, the effective exponent algorithm and the classification of the profinite product are proved in the text. The audit lists 151 statements in 28 modules.
 
-[Lean guide](lean/README.md) · [Word-tree exponent theorem](lean/RadRestriction.lean) · [Necessary conditions](lean/RadNecessary.lean) · [Uniform cut](lean/RadUniform.lean) · [Counting test](lean/RadDecide.lean) · [Rebuild record](lean/verification.txt)
+[Lean guide](lean/README.md) · [Word-tree exponent theorem](lean/RadRestriction.lean) · [Necessary conditions](lean/RadNecessary.lean) · [Uniform cut](lean/RadUniform.lean) · [Counting test](lean/RadDecide.lean) · [Rebuild record](lean/verification-4.37.1.json)
 
 Independent permutation computations cover the ten binary depth-two pattern subgroups, 80 finite abelianizations and 78 character-layer predictions. For the binary parity group the image counts for lifts to the dihedral and quaternion groups of order sixteen agree with exhaustive enumeration through depth four. The recursion gives 4,096 lifts to each at depth twelve. The dihedral group of order eight admits sixteen surjective lifts already at depth four.
 
